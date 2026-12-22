@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </aside>
 
         <article className="min-w-0">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className={`grid gap-6 ${p.patterns ? "md:grid-cols-2" : ""}`}>
             <section className="plate p-6">
               <h2 className="font-mono text-[11px] uppercase tracking-[.14em] text-ink-3">Materials</h2>
               <ul className="mt-4 flex flex-wrap gap-2">

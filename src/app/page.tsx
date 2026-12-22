@@ -40,7 +40,7 @@ export default function Home() {
             <p className="eyebrow">Talawade, Pune · {company.certification} group · Since 1970</p>
             <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[0.98] md:text-[4.4rem]">
               Metal sheet <span className="relative whitespace-nowrap text-cobalt">perforators<svg className="absolute -bottom-2 left-0 h-3 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden>{Array.from({ length: 20 }, (_, i) => <circle key={i} cx={5 + i * 10} cy={6} r={2.4} fill="#f5c518" />)}</svg></span>
-              <span className="mt-3 block text-[1.35rem] font-semibold leading-snug text-ink-2 md:text-[1.75rem]" style={{ fontStretch: "100%" }}>and perforated sheet manufacturer in Pune</span>
+              <span className="mt-3 block text-[1.35rem] font-semibold leading-snug text-ink-2 md:text-[1.75rem]" style={{ fontStretch: "100%", letterSpacing: "-0.005em" }}>and perforated sheet manufacturer in Pune</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2">
               Perforated sheets in any metal up to {limits.maxPerforationThicknessMm} mm, fibre laser cutting up to {limits.maxLaserThicknessMm} mm, expanded metal, wire mesh and cable trays. Punched, cut, levelled and finished in our own plant, then delivered across Maharashtra and India.
@@ -131,7 +131,7 @@ export default function Home() {
               <p className="mt-3 text-ink-2">Enter hole, pitch, thickness and metal. Get open area, kg/m², sheet weight and hole count, and see straight away whether it can be punched or needs laser cutting.</p>
             </div>
             <div className="mt-6 grid grid-cols-3 gap-px border border-line bg-line font-mono">
-              {[["Ø5 / P8", "60° stag."], ["35.4%", "open area"], ["10.25", "kg/m² SS 2 mm"]].map(([a, b]) => (
+              {[["Ø5 / P8", "60° stag."], ["35.4%", "open area"], ["10.24", "kg/m² SS 2 mm"]].map(([a, b]) => (
                 <div key={b} className="bg-card p-3"><div className="text-lg font-semibold">{a}</div><div className="text-[11px] text-ink-3">{b}</div></div>
               ))}
             </div>

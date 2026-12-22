@@ -85,7 +85,7 @@ export const guides: Guide[] = [
       { t: "h2", text: "Densities to use" },
       { t: "table", head: ["Metal", "Density (g/cm³)"], rows: [["Mild steel / carbon steel", "7.85"], ["Stainless steel 304", "7.93"], ["Stainless steel 316", "7.98"], ["Galvanised steel", "7.85"], ["Aluminium", "2.70"], ["Copper", "8.96"], ["Brass", "8.50"], ["Titanium", "4.51"]] },
       { t: "h2", text: "Worked example" },
-      { t: "p", text: "SS 304, 2 mm thick, 5 mm holes on an 8 mm pitch, 60° staggered. Open area is 35.4% (see the open area guide). Weight = 2 × 7.93 × (1 − 0.354) = 10.25 kg/m². A 1250 × 2500 mm sheet is 3.125 m², so it weighs about 32 kg." },
+      { t: "p", text: "SS 304, 2 mm thick, 5 mm holes on an 8 mm pitch, 60° staggered. Open area is 35.4% (see the open area guide). Weight = 2 × 7.93 × (1 − 0.354) = 10.24 kg/m². A 1250 × 2500 mm sheet is 3.125 m², so it weighs about 32 kg." },
       { t: "h2", text: "Per square foot" },
       { t: "p", text: "One square metre is 10.764 square feet, so divide kg/m² by 10.764 to get kg per square foot. The example above works out to about 0.95 kg/sq ft." },
       { t: "note", text: "Actual weights vary with mill thickness tolerance and with plain margins, which add weight." },
