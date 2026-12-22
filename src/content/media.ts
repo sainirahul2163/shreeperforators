@@ -22,7 +22,7 @@ const remote = (name: string, alt: string, wide = false, caption?: string): Phot
 });
 
 export const photos = {
-  hero: local("hero-perforated-sheet", "Close-up of a round-hole perforated metal sheet catching the light", 2000, 1628),
+  hero: local("hero-perforated-sheet", "Close-up of a round-hole perforated metal sheet catching the light", 2000, 1628, "Perforated sheet close-up"),
   plant: local("plant-exterior", "Exterior of a Jai Shree Group manufacturing plant", 1800, 735, "A Jai Shree Group plant"),
   laser: local("fibre-laser-cutting", "Fibre laser cutting a steel sheet with sparks flying", 1600, 960, "Fibre laser cutting"),
   emStack: local("expanded-metal-stack", "Stacked expanded metal sheets", 900, 589, "Expanded metal sheets"),

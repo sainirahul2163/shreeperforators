@@ -53,3 +53,8 @@ Rule for this site: **no invented facts.** Every company claim comes from one of
 9. Specs for crimped wire mesh and vibrating screens (wire diameters, apertures, materials), and any stock sizes for perforated sheets.
 10. 3–5 customer names or testimonials, with permission.
 11. Confirm the facility figures in the "not used" list if you want them on this site.
+
+## Photography (added in v2)
+- Photos come from the Jai Shree Group: local copies from the group site repo and the group gallery in Supabase storage (captions there read "manufactured at Jai Shree Group, Pune"). They are captioned on this site only by what they show, never as a specific customer job.
+- The factory film is the group film used on jaishreegroup.com.
+- Gap: no photos yet that are confirmed as the Talawade, Pune plant itself. Ask the client for plant, machine and product photos.
