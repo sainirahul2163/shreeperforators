@@ -14,7 +14,7 @@ const legacy: [string, string][] = [
   ["/welded-mesh.html", "/products/welded-wire-mesh"],
   ["/knitted-wire-mesh.html", "/products/knitted-wire-mesh-demister-pad"],
   ["/perforated-cable-tray.html", "/products/perforated-cable-tray"],
-  ["/gallery.html", "/capabilities"],
+  ["/gallery.html", "/gallery"],
   ["/video.html", "/capabilities"],
   ["/applications.html", "/industries"],
   ["/contact.html", "/contact"],
@@ -25,6 +25,11 @@ const legacy: [string, string][] = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Jai Shree Group gallery (same storage jaishreegroup.com uses). Replace with own photos when supplied.
+    remotePatterns: [{ protocol: "https", hostname: "myhqzpnxwyytqtgoxldy.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
   async redirects() {
     return legacy.map(([source, destination]) => ({ source, destination, permanent: true }));
   },

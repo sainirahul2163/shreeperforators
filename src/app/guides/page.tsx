@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { guides } from "@/content/guides";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { buildMetadata } from "@/lib/seo";
 
@@ -14,13 +14,7 @@ export const metadata: Metadata = buildMetadata({
 export default function GuidesPage() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="wrap py-12 md:py-16">
-          <Breadcrumbs items={[{ name: "Guides", path: "/guides" }]} />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Buyer guides</h1>
-          <p className="mt-5 max-w-2xl text-[17px] text-ink-2">Short, practical answers to the questions that come up when you specify perforated metal.</p>
-        </div>
-      </section>
+      <PageHero crumbs={[{ name: "Guides", path: "/guides" }]} label="Buyer guides" title={<>Buyer guides</>} intro={<p>Short, practical answers to the questions that come up when you specify perforated metal.</p>} />
       <div className="wrap mt-12 grid gap-6 md:grid-cols-2">
         {guides.map((g, i) => (
           <Link key={g.slug} href={`/guides/${g.slug}`} className="plate group grid grid-cols-[3rem_1fr] gap-4 p-6 hover:border-ink">

@@ -68,8 +68,8 @@ function shapes(art: Art, hole: string, stroke: string) {
     push(<path d="M60,70 h180 a30,30 0 0 1 30,30 v40 h70 v90 h-280 Z" fill="none" stroke={stroke} strokeWidth={2.5} strokeDasharray="1 0" />);
     for (let x = 90; x < 240; x += 26) for (let y = 100; y < 220; y += 26) push(<circle cx={x} cy={y} r={6} fill={hole} />);
     push(<circle cx={300} cy={190} r={20} fill="none" stroke={stroke} strokeWidth={2.5} />);
-    push(<path d="M330,40 L270,70" stroke="#f5c518" strokeWidth={2} />);
-    push(<circle cx={270} cy={70} r={4} fill="#f5c518" />);
+    push(<path d="M330,40 L270,70" stroke="#c9ff3d" strokeWidth={2} />);
+    push(<circle cx={270} cy={70} r={4} fill="#c9ff3d" />);
   } else if (art === "tray") {
     push(<path d="M40,90 L40,230 L360,230 L360,90" fill="none" stroke={stroke} strokeWidth={3} />);
     for (let x = 64; x < 350; x += 30) {
@@ -82,9 +82,9 @@ function shapes(art: Art, hole: string, stroke: string) {
 
 export function PerfArt({ art, variant = "steel", className = "", title }: { art: Art; variant?: Variant; className?: string; title?: string }) {
   const id = `g-${art}-${variant}`;
-  const bg = variant === "blueprint" ? "#1f3fd6" : variant === "ink" ? "#0e1a2b" : `url(#${id})`;
-  const hole = variant === "steel" ? "#0e1a2b" : variant === "blueprint" ? "#f4f2ed" : "#f4f2ed";
-  const stroke = variant === "steel" ? "#3a4657" : "#f4f2ed";
+  const bg = variant === "blueprint" ? "#2a4bff" : variant === "ink" ? "#0b0f15" : `url(#${id})`;
+  const hole = variant === "steel" ? "#0b0f15" : variant === "blueprint" ? "#f2f0eb" : "#f2f0eb";
+  const stroke = variant === "steel" ? "#39424f" : "#f2f0eb";
   const lineArt = art === "mesh" || art === "crimp" || art === "knit";
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title} preserveAspectRatio="xMidYMid slice">
@@ -95,7 +95,7 @@ export function PerfArt({ art, variant = "steel", className = "", title }: { art
           <stop offset="1" stopColor="#9aa4b2" />
         </linearGradient>
       </defs>
-      <rect width={W} height={H} fill={lineArt && variant === "steel" ? "#ebe7df" : bg} />
+      <rect width={W} height={H} fill={lineArt && variant === "steel" ? "#e8e5de" : bg} />
       {shapes(art, hole, stroke)}
     </svg>
   );

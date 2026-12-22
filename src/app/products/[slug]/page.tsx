@@ -1,10 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { products, productBySlug } from "@/content/products";
 import { industries } from "@/content/industries";
 import { PerfArt } from "@/components/PerfArt";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
+import { productMedia, photos } from "@/content/media";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
@@ -27,6 +30,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const related = p.related.map(productBySlug).filter(Boolean) as typeof products;
   const usedIn = industries.filter((i) => i.products.includes(p.slug));
+  const media = productMedia[p.slug];
+  const gallery = media?.gallery ?? [];
   const toc = [
     ["overview", "Overview"],
     ["specs", "Specifications"],
@@ -38,21 +43,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="border-b border-line">
-        <div className="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: p.name, path: `/products/${p.slug}` }]} />
-            <p className="eyebrow mt-8">{p.category}</p>
-            <h1 className="mt-3 text-[2.2rem] font-extrabold leading-[1.02] md:text-[3.4rem]">{p.h1}</h1>
-            <p id="overview" className="mt-5 max-w-2xl text-[17px] leading-relaxed text-ink-2">{p.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/get-a-quote?product=${p.slug}`} className="btn btn-primary" data-lead="product-quote">Get a quote for {p.name.toLowerCase()}</Link>
-              <a href={waLink(`Hello Shree Perforators, I need a quote for ${p.name}. My requirement: `)} target="_blank" rel="noopener" className="btn btn-ghost" data-lead="product-whatsapp"><WaIcon className="h-5 w-5 text-wa" /> WhatsApp</a>
-              <a href={`tel:${primaryPhone.tel}`} className="btn btn-ghost" data-lead="product-call">{primaryPhone.display}</a>
+      <PageHero
+        crumbs={[{ name: "Products", path: "/products" }, { name: p.name, path: `/products/${p.slug}` }]}
+        label={p.category}
+        title={p.h1}
+        photo={media?.hero}
+        intro={<p id="overview">{p.intro}</p>}
+        aside={
+          <div id="specs" className="overflow-hidden rounded-[18px] border border-white/12 bg-ink/60 backdrop-blur-xl">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+              <span className="font-mono text-[11px] uppercase tracking-[.1em] text-white/55">Specification</span>
+              <span className="h-2 w-2 rounded-full bg-signal" />
             </div>
-          </div>
-          <div className="plate tick overflow-hidden" id="specs">
-            <div className="h-52 border-b border-line"><PerfArt art={p.art} className="h-full w-full" title={`${p.name} pattern illustration`} /></div>
             <table className="spec-table">
               <caption className="sr-only">{p.name} specifications</caption>
               <tbody>
@@ -63,12 +65,32 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
+        }
+      >
+        <Link href={`/get-a-quote?product=${p.slug}`} className="btn btn-primary !pl-6" data-lead="product-quote">Get a quote <span className="arr">→</span></Link>
+        <a href={waLink(`Hello Shree Perforators, I need a quote for ${p.name}. My requirement: `)} target="_blank" rel="noopener" className="btn btn-glass" data-lead="product-whatsapp"><WaIcon className="h-5 w-5 text-[#4ade80]" /> WhatsApp</a>
+        <a href={`tel:${primaryPhone.tel}`} className="btn btn-glass" data-lead="product-call">{primaryPhone.display}</a>
+      </PageHero>
 
-      <div className="wrap mt-14 grid gap-12 lg:grid-cols-[220px_1fr]">
+      {gallery.length > 0 ? (
+        <section className="wrap mt-6" aria-label={`${p.name} photos`}>
+          <div className={`grid gap-4 ${gallery.length >= 3 ? "md:grid-cols-[1.4fr_1fr_1fr]" : "md:grid-cols-2"}`}>
+            {gallery.slice(0, 3).map((k, i) => (
+              <div key={k} data-reveal="clip" style={{ ["--delay" as string]: `${i * 0.08}s` }} className={`relative ${i === 0 ? "aspect-[4/3] md:aspect-auto md:min-h-[340px]" : "aspect-[4/3]"}`}>
+                <Photo k={k} caption sizes="(min-width: 768px) 40vw, 100vw" className="h-full w-full !absolute inset-0" />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section className="wrap mt-6" aria-hidden>
+          <div data-reveal="clip" className="relative h-[220px] overflow-hidden rounded-[18px] md:h-[300px]"><PerfArt art={p.art} className="h-full w-full" /></div>
+        </section>
+      )}
+
+      <div className="wrap mt-16 grid gap-12 lg:grid-cols-[220px_1fr]">
         <aside className="hidden lg:block">
-          <nav aria-label="On this page" className="sticky top-32">
+          <nav aria-label="On this page" className="sticky top-28">
             <p className="font-mono text-[11px] uppercase tracking-[.14em] text-ink-3">On this page</p>
             <ul className="mt-4 space-y-2 border-l border-line text-[14px]">
               {toc.map(([id, label]) => (
@@ -81,17 +103,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <article className="min-w-0">
           <div className={`grid gap-6 ${p.patterns ? "md:grid-cols-2" : ""}`}>
-            <section className="plate p-6">
+            <section className="plate p-7">
               <h2 className="font-mono text-[11px] uppercase tracking-[.14em] text-ink-3">Materials</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {p.materials.map((m) => <li key={m} className="border border-line-2 px-3 py-1.5 text-[14px]">{m}</li>)}
+                {p.materials.map((m) => <li key={m} className="chip">{m}</li>)}
               </ul>
             </section>
             {p.patterns && (
-              <section className="plate p-6">
+              <section className="plate p-7">
                 <h2 className="font-mono text-[11px] uppercase tracking-[.14em] text-ink-3">Patterns</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {p.patterns.map((m) => <li key={m} className="border border-line-2 px-3 py-1.5 text-[14px]">{m}</li>)}
+                  {p.patterns.map((m) => <li key={m} className="chip">{m}</li>)}
                 </ul>
                 <Link href="/guides/perforated-sheet-hole-patterns" className="mt-4 inline-block text-[14px] font-semibold text-cobalt link-u">Hole patterns explained →</Link>
               </section>
@@ -99,13 +121,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <section id="applications" className="mt-14">
-            <h2 className="text-2xl font-bold md:text-3xl">Applications</h2>
+            <h2 className="display-md">Applications</h2>
             <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {p.applications.map((a) => <li key={a} className="flex gap-3 border-b border-line pb-3 text-ink-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" />{a}</li>)}
             </ul>
             {p.features && (
               <div className="mt-8 flex flex-wrap gap-2">
-                {p.features.map((f) => <span key={f} className="bg-cobalt-soft px-3 py-1.5 text-[14px] font-medium text-cobalt-2">{f}</span>)}
+                {p.features.map((f) => <span key={f} className="rounded-full bg-cobalt-soft px-3.5 py-1.5 text-[14px] font-medium text-cobalt-2">{f}</span>)}
               </div>
             )}
           </section>
@@ -130,7 +152,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           )}
 
           {p.category === "Perforated sheet" && (
-            <section className="mt-12 grid items-center gap-6 border border-cobalt bg-cobalt-soft p-6 md:grid-cols-[1fr_auto]">
+            <section className="mt-12 grid items-center gap-6 rounded-[18px] border border-cobalt/30 bg-cobalt-soft p-7 md:grid-cols-[1fr_auto]">
               <div>
                 <h2 className="text-lg font-bold">Work out open area and weight before you ask</h2>
                 <p className="mt-1 text-ink-2">Our calculator checks hole, pitch and thickness against our punching limits.</p>
@@ -143,7 +165,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <section className="mt-14">
               <h2 className="font-mono text-[11px] uppercase tracking-[.14em] text-ink-3">Used in</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {usedIn.map((i) => <li key={i.slug}><Link href={`/industries/${i.slug}`} className="inline-block border border-line-2 px-3 py-1.5 text-[14px] font-semibold hover:border-cobalt hover:text-cobalt">{i.name}</Link></li>)}
+                {usedIn.map((i) => <li key={i.slug}><Link href={`/industries/${i.slug}`} className="chip font-semibold hover:border-cobalt hover:text-cobalt">{i.name}</Link></li>)}
               </ul>
             </section>
           )}
@@ -152,12 +174,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           {related.length > 0 && (
             <section className="mt-20">
-              <h2 className="text-2xl font-bold">Related products</h2>
+              <h2 className="display-md">Related products</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((r) => (
-                  <Link key={r.slug} href={`/products/${r.slug}`} className="plate group flex items-center gap-4 p-4 hover:border-ink">
-                    <span className="h-14 w-14 shrink-0 overflow-hidden border border-line"><PerfArt art={r.art} className="h-full w-full" /></span>
-                    <span><span className="block font-bold group-hover:text-cobalt">{r.name}</span><span className="line-clamp-1 text-[13px] text-ink-3">{r.short}</span></span>
+                  <Link key={r.slug} href={`/products/${r.slug}`} className="group block">
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-[16px]">
+                      {productMedia[r.slug]?.hero ? <Image src={photos[productMedia[r.slug]!.hero!].src} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <PerfArt art={r.art} className="h-full w-full" />}
+                    </span>
+                    <span className="mt-3 block font-bold group-hover:text-cobalt">{r.name}</span>
+                    <span className="line-clamp-1 text-[13.5px] text-ink-3">{r.short}</span>
                   </Link>
                 ))}
               </div>
@@ -173,7 +198,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         name: p.name,
         description: p.metaDescription,
         url: `${SITE_URL}/products/${p.slug}`,
-        image: `${SITE_URL}/opengraph-image`,
+        image: media?.hero && photos[media.hero].src.startsWith("/") ? `${SITE_URL}${photos[media.hero].src}` : media?.hero ? photos[media.hero].src : `${SITE_URL}/opengraph-image`,
         category: p.category,
         material: p.materials.join(", "),
         brand: { "@type": "Brand", name: company.name },

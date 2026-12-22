@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/CtaBand";
 import { buildMetadata } from "@/lib/seo";
 import { company, limits } from "@/lib/site";
@@ -25,21 +26,20 @@ const rows = [
 export default function CapabilitiesPage() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="wrap py-12 md:py-16">
-          <Breadcrumbs items={[{ name: "Capabilities", path: "/capabilities" }]} />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Capabilities, sizes and limits</h1>
-          <p className="mt-5 max-w-2xl text-[17px] text-ink-2">The numbers our tooling holds. Check your drawing against them, or let our calculator do it.</p>
-        </div>
-      </section>
+      <PageHero crumbs={[{ name: "Capabilities", path: "/capabilities" }]} label="Capabilities" title={<>Capabilities, sizes and limits</>} intro={<p>The numbers our tooling holds. Check your drawing against them, or let our calculator do it.</p>} photo="turretWide" />
       <div className="wrap mt-12">
-        <div className="grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {[[`${limits.maxPerforationThicknessMm} mm`, "Max punching"], [`${limits.maxLaserThicknessMm} mm`, "Max laser cutting"], [`${limits.maxSheetMm.w}×${limits.maxSheetMm.l}`, "Max sheet (mm)"], ["= t", "Min punched hole"]].map(([v, l]) => (
-            <div key={l} className="bg-paper p-6"><p className="font-mono text-[11px] uppercase tracking-[.14em] text-ink-3">{l}</p><p className="mt-2 font-mono text-4xl font-semibold">{v}</p></div>
+            <div key={l} className="bg-card p-7" data-reveal><p className="font-mono text-[11px] uppercase tracking-[.1em] text-ink-3">{l}</p><p className="mt-3 font-mono text-[2.6rem] font-semibold leading-none">{v}</p></div>
           ))}
         </div>
-        <div className="mt-12 overflow-x-auto">
-          <table className="spec-table plate">
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {(["turret1", "laser", "leveling"] as const).map((k, i) => (
+            <div key={k} data-reveal="clip" style={{ ["--delay" as string]: `${i * 0.08}s` }} className="relative aspect-[4/3]"><Photo k={k} caption sizes="(min-width: 768px) 33vw, 100vw" className="!absolute inset-0" /></div>
+          ))}
+        </div>
+        <div className="mt-12 overflow-x-auto rounded-[18px] border border-line">
+          <table className="spec-table bg-card">
             <thead><tr><th scope="col">Process</th><th scope="col">Range</th><th scope="col">Notes</th></tr></thead>
             <tbody>{rows.map((r) => <tr key={r[0]}><td className="font-semibold">{r[0]}</td><td className="font-mono text-[13px]">{r[1]}</td><td className="text-ink-2">{r[2]}</td></tr>)}</tbody>
           </table>

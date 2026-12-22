@@ -53,7 +53,7 @@ function Preview({ i }: { i: PerfInput }) {
     <svg viewBox={`0 0 ${S} ${S}`} preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="img" aria-label="Preview of the hole pattern">
       <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e6e9ee" /><stop offset="1" stopColor="#a8b1be" /></linearGradient></defs>
       <rect width={S} height={S} fill="url(#cg)" />
-      <g fill="#0e1a2b">{els}</g>
+      <g fill="#0b0f15">{els}</g>
     </svg>
   );
 }

@@ -7,9 +7,9 @@ export const metadata: Metadata = buildMetadata({ title: "Privacy Policy | Shree
 
 export default function Privacy() {
   return (
-    <div className="wrap max-w-3xl py-12 md:py-16">
+    <div className="wrap max-w-3xl py-14 md:py-20">
       <Breadcrumbs items={[{ name: "Privacy", path: "/privacy" }]} />
-      <h1 className="mt-6 text-4xl font-extrabold">Privacy policy</h1>
+      <h1 className="display-lg mt-6">Privacy policy</h1>
       {/* TODO(client): have this reviewed before launch. */}
       <div className="prose-spec mt-8">
         <p>When you send an enquiry through this website, by form, WhatsApp, phone or email, we receive the details you give us: your name, phone number, email, company, city and your requirement. We use them only to reply to your enquiry, prepare a quote and supply your order.</p>

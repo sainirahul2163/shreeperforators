@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { WaIcon } from "@/components/ActionBar";
 import { buildMetadata } from "@/lib/seo";
 import { company, waLink } from "@/lib/site";
@@ -15,13 +15,7 @@ export default function ContactPage() {
   const mapSrc = `https://www.google.com/maps?q=${company.geo.lat},${company.geo.lng}&z=15&output=embed`;
   return (
     <>
-      <section className="border-b border-line">
-        <div className="wrap py-12 md:py-16">
-          <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Talk to the plant</h1>
-          <p className="mt-5 max-w-2xl text-[17px] text-ink-2">The fastest way to a price is a WhatsApp message with a drawing or photo. You can also call, email or visit.</p>
-        </div>
-      </section>
+      <PageHero crumbs={[{ name: "Contact", path: "/contact" }]} label="Contact" title={<>Talk to the plant</>} intro={<p>The fastest way to a price is a WhatsApp message with a drawing or photo. You can also call, email or visit.</p>} photo="plant" />
       <div className="wrap mt-12 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
           <div className="plate tick p-6">

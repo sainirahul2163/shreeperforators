@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/guides", 0.6, "weekly"),
     ...guides.map((g) => ({ ...u(`/guides/${g.slug}`, 0.6), lastModified: new Date(g.updated) })),
     u("/capabilities", 0.6),
+    u("/gallery", 0.5),
     u("/about", 0.5),
     u("/contact", 0.6),
     u("/faq", 0.5),

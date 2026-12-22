@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Calculator } from "@/components/Calculator";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, orgId } from "@/lib/seo";
@@ -23,13 +23,7 @@ const faqs = [
 export default function CalcPage() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="wrap py-12 md:py-14">
-          <Breadcrumbs items={[{ name: "Tools", path: "/tools/perforated-sheet-calculator" }, { name: "Open area & weight calculator", path: "/tools/perforated-sheet-calculator" }]} />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Perforated sheet open area and weight calculator</h1>
-          <p className="mt-5 max-w-2xl text-[17px] text-ink-2">Set the hole, pitch, thickness, metal and sheet size. You get open area, weight, ligament and hole count, checked against our punching and laser limits. Then send the spec for a price.</p>
-        </div>
-      </section>
+      <PageHero crumbs={[{ name: "Tools", path: "/tools/perforated-sheet-calculator" }, { name: "Open area & weight calculator", path: "/tools/perforated-sheet-calculator" }]} label="Free tool" title={<>Perforated sheet open area and weight calculator</>} intro={<p>Set the hole, pitch, thickness, metal and sheet size. You get open area, weight, ligament and hole count, checked against our punching and laser limits. Then send the spec for a price.</p>} />
       <div className="wrap mt-10">
         <Calculator />
         <p className="mt-6 text-[15px] text-ink-2">Want the maths? Read <Link href="/guides/perforated-sheet-open-area-formula" className="font-semibold text-cobalt link-u">open area formulas</Link> and <Link href="/guides/perforated-sheet-weight-calculation" className="font-semibold text-cobalt link-u">weight calculation</Link>.</p>

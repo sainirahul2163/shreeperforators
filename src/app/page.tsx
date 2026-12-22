@@ -1,16 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
-import { HeroDrawing } from "@/components/HeroDrawing";
-import { PerfArt } from "@/components/PerfArt";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { WaIcon } from "@/components/ActionBar";
+import { Photo } from "@/components/Photo";
+import { ProductIndex } from "@/components/ProductIndex";
+import { PatternSpecimen, specLabel, specimenOA } from "@/components/PatternSpecimen";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { products } from "@/content/products";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
 import { guides } from "@/content/guides";
+import { photos, productMedia, industryMedia, FACTORY_VIDEO, type PhotoKey } from "@/content/media";
 import { company, limits, timeline, waLink } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
+import type { PerfInput } from "@/lib/perf";
 
 export const metadata: Metadata = buildMetadata({
   title: "Metal Sheet Perforators & Perforated Sheet Manufacturer, Pune",
@@ -29,211 +34,327 @@ const homeFaqs = [
   { q: "Do you supply outside Pune?", a: "Yes. We supply Mumbai, Thane, Navi Mumbai, Nashik and other parts of India." },
 ];
 
+const base = { slotL: 0, pl: 0, t: 1.5, mat: "ms", sw: 1000, sl: 1000 };
+const specimens: { name: string; spec: PerfInput }[] = [
+  { name: "Round, staggered", spec: { ...base, shape: "round", layout: "60", d: 5, p: 8 } },
+  { name: "Round, straight", spec: { ...base, shape: "round", layout: "90", d: 10, p: 15 } },
+  { name: "Fine round", spec: { ...base, shape: "round", layout: "60", d: 2, p: 3.5 } },
+  { name: "Square, straight", spec: { ...base, shape: "square", layout: "90", d: 10, p: 14 } },
+  { name: "Slotted", spec: { ...base, shape: "slot", layout: "90", d: 4, slotL: 20, p: 8, pl: 26 } },
+  { name: "Hexagonal", spec: { ...base, shape: "hex", layout: "60", d: 10, p: 12 } },
+  { name: "Round, 45°", spec: { ...base, shape: "round", layout: "45", d: 6, p: 10 } },
+  { name: "Large round", spec: { ...base, shape: "round", layout: "60", d: 16, p: 22 } },
+];
+
+const capabilities: { k: PhotoKey; n: string; t: string; d: string; href: string; span: string }[] = [
+  { k: "turretWide", n: "01", t: "CNC turret punching", d: "Any layout, plain margins, mixed shapes on one sheet.", href: "/products/cnc-turret-punching", span: "md:col-span-4 md:row-span-2" },
+  { k: "laser", n: "02", t: "Fibre laser cutting", d: `Up to ${limits.maxLaserThicknessMm} mm. No minimum hole.`, href: "/products/laser-cutting", span: "md:col-span-2" },
+  { k: "emStack", n: "03", t: "Expanded metal", d: `Diamond and hex mesh up to ${limits.maxExpandedThicknessMm} mm.`, href: "/products/expanded-metal", span: "md:col-span-2" },
+  { k: "leveling", n: "04", t: "Precision levelling", d: "Bow and warpage taken out before dispatch.", href: "/products/sheet-leveling", span: "md:col-span-3" },
+  { k: "trayWide", n: "05", t: "Fabricated parts", d: "Cable trays, screens and custom perforated parts.", href: "/products/perforated-cable-tray", span: "md:col-span-3" },
+];
+
 export default function Home() {
+  const indexItems = products.slice(0, 10).map((p) => {
+    const k = productMedia[p.slug]?.hero;
+    return { slug: p.slug, name: p.name, short: p.short, category: p.category, art: p.art, img: k ? photos[k].src : undefined };
+  });
+
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="grid-paper absolute inset-0 opacity-70" aria-hidden />
-        <div className="wrap relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.05fr_1fr]">
-          <div className="reveal">
-            <p className="eyebrow">Talawade, Pune · {company.certification} group · Since 1970</p>
-            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[0.98] md:text-[4.4rem]">
-              Metal sheet <span className="relative whitespace-nowrap text-cobalt">perforators<svg className="absolute -bottom-2 left-0 h-3 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden>{Array.from({ length: 20 }, (_, i) => <circle key={i} cx={5 + i * 10} cy={6} r={2.4} fill="#f5c518" />)}</svg></span>
-              <span className="mt-3 block text-[1.35rem] font-semibold leading-snug text-ink-2 md:text-[1.75rem]" style={{ fontStretch: "100%", letterSpacing: "-0.005em" }}>and perforated sheet manufacturer in Pune</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2">
-              Perforated sheets in any metal up to {limits.maxPerforationThicknessMm} mm, fibre laser cutting up to {limits.maxLaserThicknessMm} mm, expanded metal, wire mesh and cable trays. Punched, cut, levelled and finished in our own plant, then delivered across Maharashtra and India.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/get-a-quote" className="btn btn-primary" data-lead="hero-quote">Get a quote in 60 seconds →</Link>
-              <a href={waLink()} target="_blank" rel="noopener" className="btn btn-ghost" data-lead="hero-whatsapp"><WaIcon className="h-5 w-5 text-wa" /> WhatsApp a drawing</a>
-            </div>
-            <dl className="mt-10 grid max-w-xl grid-cols-3 border-y border-line">
-              {[
-                [`${limits.maxPerforationThicknessMm}`, "mm", "Max punching"],
-                [`${limits.maxLaserThicknessMm}`, "mm", "Max laser"],
-                ["2.2×4", "m", "Max sheet"],
-              ].map(([v, u, l]) => (
-                <div key={l} className="border-r border-line py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-4">
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-3">{l}</dt>
-                  <dd className="mt-1 font-mono text-3xl font-semibold tabular-nums">{v}<span className="ml-1 text-sm text-ink-3">{u}</span></dd>
-                </div>
-              ))}
-            </dl>
+      {/* ───────── HERO ───────── */}
+      <section className="on-dark relative -mt-[72px] overflow-hidden bg-ink text-white">
+        <div className="punch-reveal absolute inset-0">
+          <Image src={photos.hero.src} alt={photos.hero.alt} fill priority sizes="100vw" className="ken object-cover object-[60%_50%]" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent" />
+        <div className="grain" aria-hidden />
+
+        <div className="wrap relative flex min-h-[100svh] flex-col justify-end pb-8 pt-36 md:pb-10">
+          <div className="fade d4 absolute right-5 top-28 hidden items-center gap-3 rounded-full border border-white/15 bg-white/5 py-2 pl-2 pr-4 backdrop-blur-md md:right-10 md:flex">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-signal font-mono text-[10px] font-bold text-ink">ISO</span>
+            <span className="font-mono text-[11px] uppercase tracking-[.08em] text-white/80">{company.certification} group · since 1970</span>
           </div>
-          <div className="reveal [animation-delay:.15s]">
-            <HeroDrawing />
+
+          <p className="label rise"><span className="n">(01)</span><span>Talawade, Pune · Est. 1997</span></p>
+          <h1 className="mt-6">
+            <span className="display-xl lines block">
+              <span><span>Metal sheet</span></span>
+              <span><span>perforators<span className="text-cobalt">.</span></span></span>
+            </span>
+            <span className="rise d3 mt-6 block max-w-xl text-[1.15rem] font-medium leading-snug text-white/80 md:text-[1.35rem]" style={{ fontStretch: "100%", letterSpacing: "-0.01em" }}>
+              Perforated sheet manufacturer in Pune. <span className="serif text-[1.15em] text-white">Punching holes in metal since 1980.</span>
+            </span>
+          </h1>
+
+          <div className="rise d4 mt-9 flex flex-wrap gap-3">
+            <Link href="/get-a-quote" className="btn btn-primary !pl-6" data-lead="hero-quote">Get a quote in 60 seconds <span className="arr">→</span></Link>
+            <a href={waLink()} target="_blank" rel="noopener" className="btn btn-glass" data-lead="hero-whatsapp"><WaIcon className="h-5 w-5 text-[#4ade80]" /> WhatsApp a drawing</a>
           </div>
+
+          <dl className="rise d5 mt-12 grid grid-cols-2 overflow-hidden rounded-2xl border border-white/12 bg-white/[.04] backdrop-blur-md md:mt-16 md:grid-cols-4">
+            {[
+              [`${limits.maxPerforationThicknessMm}`, "mm", "CNC punching, max thickness"],
+              [`${limits.maxLaserThicknessMm}`, "mm", "Fibre laser, max thickness"],
+              [`${limits.maxSheetMm.w}×${limits.maxSheetMm.l}`, "mm", "Largest sheet"],
+              ["7", "metals", "MS, SS, Al, GI, Cu, brass, Ti"],
+            ].map(([v, u, l], i) => (
+              <div key={l} className={`p-5 md:p-6 ${i % 2 ? "border-l border-white/10" : ""} ${i > 1 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+                <dd className="font-mono text-[1.6rem] font-semibold tabular-nums md:text-[2.1rem]">{v}<span className="ml-1.5 text-sm text-white/50">{u}</span></dd>
+                <dt className="mt-1 text-[12.5px] text-white/55">{l}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* TICKER */}
-      <div className="overflow-hidden border-b border-line bg-ink py-3 text-paper" aria-hidden>
-        <div className="marquee font-mono text-[12px] uppercase tracking-[.18em]">
+      {/* ───────── MARQUEE ───────── */}
+      <div className="overflow-hidden border-b border-line py-7 md:py-9" aria-hidden>
+        <div className="marquee marquee-slow items-center">
           {[0, 1].map((k) => (
-            <span key={k} className="flex gap-12">
-              {["Round", "Square", "Slotted", "Hexagonal", "Decorative", "Expanded", "Laser cut", "Turret punched", "Levelled flat", "Coil to coil"].map((t) => (
-                <span key={t} className="flex items-center gap-12">{t}<span className="text-signal">●</span></span>
+            <span key={k} className="flex items-center">
+              {["Round", "Square", "Slotted", "Hexagonal", "Decorative", "Expanded", "Laser cut", "Levelled flat"].map((t, i) => (
+                <span key={t} className="flex items-center">
+                  <span className={`px-8 text-[3rem] font-extrabold leading-none md:text-[5.5rem] ${i % 2 ? "outline-text text-ink/70" : "text-ink"}`} style={{ fontStretch: "125%", letterSpacing: "-0.04em" }}>{t}</span>
+                  <svg width="34" height="34" viewBox="0 0 34 34" className="shrink-0 text-cobalt"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17" cy="17" r="5" fill="currentColor" /></svg>
+                </span>
               ))}
             </span>
           ))}
         </div>
       </div>
 
-      {/* PRODUCTS INDEX */}
-      <section className="wrap mt-20 md:mt-28" aria-labelledby="prod-h">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      {/* ───────── WHO WE ARE ───────── */}
+      <section className="wrap mt-24 md:mt-36">
+        <div className="grid gap-14 lg:grid-cols-[1.35fr_1fr]">
           <div>
-            <p className="eyebrow">Product index</p>
-            <h2 id="prod-h" className="mt-3 max-w-2xl text-3xl font-extrabold md:text-5xl">Everything with holes in it, made in one plant</h2>
+            <p className="label" data-reveal><span className="n">(02)</span><span>Who we are</span></p>
+            <p className="mt-8 text-[1.75rem] font-semibold leading-[1.15] md:text-[2.75rem]" style={{ fontStretch: "108%", letterSpacing: "-0.025em" }} data-reveal>
+              One family has been putting holes in metal <span className="serif text-cobalt">since 1980.</span> Today our Pune plant punches plate up to {limits.maxPerforationThicknessMm} mm, laser cuts up to {limits.maxLaserThicknessMm} mm and <span className="serif">levels every sheet flat</span> before it leaves.
+            </p>
+            <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4" data-reveal>
+              {[["1970", "Group founded, wire mesh"], ["1980", "Perforation begins"], ["1997", "Talawade, Pune unit"], ["2015", "Fibre laser added"]].map(([y, t]) => (
+                <div key={y} className="bg-card p-5">
+                  <p className="font-mono text-2xl font-semibold text-ink">{y}</p>
+                  <p className="mt-1 text-[13.5px] leading-snug text-ink-2">{t}</p>
+                </div>
+              ))}
+            </div>
+            <Link href="/about" className="btn btn-ghost mt-8" data-reveal>Our story <span aria-hidden>→</span></Link>
           </div>
-          <Link href="/products" className="btn btn-ghost">All {products.length} products →</Link>
+          <div className="relative min-h-[460px]">
+            <div data-reveal="clip" className="absolute right-0 top-0 h-[72%] w-[86%]"><Photo k="laser" caption sizes="(min-width: 1024px) 34vw, 86vw" className="h-full w-full" /></div>
+            <div data-reveal="clip" style={{ ["--delay" as string]: ".15s" }} className="absolute bottom-0 left-0 h-[46%] w-[58%] ring-8 ring-paper"><Photo k="roundBlank" caption sizes="(min-width: 1024px) 24vw, 58vw" className="h-full w-full" /></div>
+          </div>
         </div>
-        <ol className="mt-10 border-t border-ink">
-          {products.slice(0, 10).map((p, i) => (
-            <li key={p.slug} className="border-b border-line">
-              <Link href={`/products/${p.slug}`} className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 md:grid-cols-[3.5rem_1.1fr_1.4fr_7rem_auto] md:gap-8">
-                <span className="font-mono text-sm text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-lg font-bold transition-colors group-hover:text-cobalt md:text-xl" style={{ fontStretch: "112%" }}>{p.name}</span>
-                <span className="hidden text-[15px] text-ink-2 md:block">{p.short}</span>
-                <span className="hidden h-14 overflow-hidden border border-line md:block"><PerfArt art={p.art} className="h-full w-full transition-transform duration-500 group-hover:scale-110" /></span>
-                <span className="font-mono text-cobalt transition-transform group-hover:translate-x-1" aria-hidden>→</span>
-              </Link>
+      </section>
+
+      {/* ───────── PRODUCTS ───────── */}
+      <section className="wrap mt-28 md:mt-40" aria-labelledby="prod-h">
+        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div>
+            <p className="label"><span className="n">(03)</span><span>Product index</span></p>
+            <h2 id="prod-h" className="display-lg mt-5 max-w-3xl">Everything with holes in it, <span className="serif font-normal text-ink-2">made under one roof.</span></h2>
+          </div>
+          <Link href="/products" className="btn btn-ink">All {products.length} products <span className="arr">→</span></Link>
+        </div>
+        <div className="mt-12" data-reveal><ProductIndex items={indexItems} /></div>
+      </section>
+
+      {/* ───────── CAPABILITIES BENTO ───────── */}
+      <section className="wrap mt-28 md:mt-40" aria-labelledby="cap-h">
+        <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end" data-reveal>
+          <div>
+            <p className="label"><span className="n">(04)</span><span>In-house processes</span></p>
+            <h2 id="cap-h" className="display-lg mt-5">One plant. <span className="serif font-normal">Every step.</span></h2>
+          </div>
+          <p className="max-w-md text-[17px] leading-relaxed text-ink-2 md:justify-self-end">Perforating, cutting, shearing, bending, levelling and finishing all happen here. That is why we can take one-off and special jobs, not just tonnage.</p>
+        </div>
+        <div className="mt-12 grid auto-rows-[260px] gap-4 md:grid-cols-6 md:auto-rows-[240px]">
+          {capabilities.map((c, i) => (
+            <Link key={c.t} href={c.href} data-reveal="clip" style={{ ["--delay" as string]: `${i * 0.08}s` }} className={`group relative overflow-hidden rounded-[18px] ${c.span}`}>
+              <Photo k={c.k} sizes="(min-width: 768px) 60vw, 100vw" className="!absolute inset-0 !rounded-none" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <span className="absolute left-5 top-5 font-mono text-[12px] text-white/70">{c.n}</span>
+              <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-500 group-hover:rotate-[-45deg] group-hover:bg-cobalt">→</span>
+              <span className="absolute inset-x-5 bottom-5 text-white">
+                <span className="block text-2xl font-bold md:text-[1.7rem]" style={{ fontStretch: "115%", letterSpacing: "-0.03em" }}>{c.t}</span>
+                <span className="mt-1 block max-w-sm text-[14.5px] text-white/70">{c.d}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── PATTERN LIBRARY ───────── */}
+      <section className="on-dark relative mt-28 overflow-hidden bg-ink py-24 text-white md:mt-40 md:py-32" aria-labelledby="pat-h">
+        <div className="holes-light absolute inset-0" aria-hidden />
+        <div className="wrap relative">
+          <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end" data-reveal>
+            <div>
+              <p className="label"><span className="n">(05)</span><span>Pattern library</span></p>
+              <h2 id="pat-h" className="display-lg mt-5">Pick a pattern. <span className="serif font-normal text-white/60">See the open area.</span></h2>
+            </div>
+            <p className="max-w-md text-[17px] leading-relaxed text-white/65 md:justify-self-end">Each swatch is drawn to scale from its hole size and pitch, over a 100 mm square. The open area is calculated, not guessed. Need something else? Any pitch our tooling allows, or laser cut.</p>
+          </div>
+          <ul className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {specimens.map((s, i) => (
+              <li key={s.name} data-reveal style={{ ["--delay" as string]: `${(i % 4) * 0.07}s` }} className="group">
+                <div className="relative aspect-square overflow-hidden rounded-[16px] ring-1 ring-white/10">
+                  <PatternSpecimen spec={s.spec} id={`h${i}`} className="h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.6]" />
+                  <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[11px] text-signal backdrop-blur">{specimenOA(s.spec).toFixed(1)}% open</span>
+                </div>
+                <p className="mt-3 font-semibold">{s.name}</p>
+                <p className="font-mono text-[12px] text-white/50">{specLabel(s.spec)}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[18px] border border-white/10 bg-white/[.04] p-6 md:flex-row md:items-center md:p-8" data-reveal>
+            <div>
+              <p className="text-xl font-bold md:text-2xl" style={{ fontStretch: "112%" }}>Open area & weight calculator</p>
+              <p className="mt-1 max-w-xl text-white/60">Enter hole, pitch, thickness and metal. Get open area, kg/m², sheet weight and hole count, and whether it can be punched or needs laser.</p>
+            </div>
+            <Link href="/tools/perforated-sheet-calculator" className="btn btn-light shrink-0">Open the calculator <span className="arr !bg-ink/10">→</span></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── HOW ORDERING WORKS ───────── */}
+      <section className="wrap mt-28 md:mt-40" aria-labelledby="how-h">
+        <div data-reveal>
+          <p className="label"><span className="n">(06)</span><span>How ordering works</span></p>
+          <h2 id="how-h" className="display-lg mt-5 max-w-3xl">Drawing to dispatch <span className="serif font-normal">in three steps.</span></h2>
+        </div>
+        <ol className="mt-14 grid gap-4 md:grid-cols-3">
+          {[
+            ["Send the spec", "Material, thickness, hole, pitch, sheet size and quantity. Or a drawing, a sample photo, or just what the sheet has to do."],
+            ["Get feasibility and a price", "We check it against our tooling and limits, suggest changes if something can't be punched, and quote."],
+            ["We make, level and dispatch", "Punched or laser cut, levelled flat, finished as asked and delivered to your site."],
+          ].map(([t, d], i) => (
+            <li key={t} data-reveal style={{ ["--delay" as string]: `${i * 0.1}s` }} className="plate relative overflow-hidden p-7 md:p-8">
+              <span className="outline-text block text-[6.5rem] font-extrabold leading-[.8] text-ink/25" style={{ fontStretch: "125%" }}>{i + 1}</span>
+              <h3 className="mt-6 text-xl font-bold">{t}</h3>
+              <p className="mt-2 leading-relaxed text-ink-2">{d}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* HOW TO ORDER + CALC */}
-      <section className="mt-24 border-y border-line bg-paper-2">
-        <div className="wrap grid gap-12 py-16 md:py-20 lg:grid-cols-2">
+      {/* ───────── INDUSTRIES ───────── */}
+      <section className="wrap mt-28 md:mt-40" aria-labelledby="ind-h">
+        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
-            <p className="eyebrow">How ordering works</p>
-            <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">From drawing to dispatch, in three steps</h2>
-            <ol className="mt-8 space-y-6">
-              {[
-                ["Send the spec", "Material, thickness, hole, pitch, sheet size and quantity. Or a drawing, a sample photo, or just what the sheet has to do."],
-                ["Get feasibility and a price", "We check it against our tooling and limits, suggest changes if something can't be punched, and quote."],
-                ["We make, level and dispatch", "Punched or laser cut, levelled flat, finished as asked and delivered to your site."],
-              ].map(([t, d], i) => (
-                <li key={t} className="grid grid-cols-[3rem_1fr] gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink font-mono font-semibold">{i + 1}</span>
-                  <div><h3 className="text-lg font-bold">{t}</h3><p className="mt-1 text-ink-2">{d}</p></div>
-                </li>
-              ))}
-            </ol>
+            <p className="label"><span className="n">(07)</span><span>Industries</span></p>
+            <h2 id="ind-h" className="display-lg mt-5">Where our sheets <span className="serif font-normal">end up.</span></h2>
           </div>
-          <div className="plate tick flex flex-col justify-between p-8">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[.14em] text-cobalt">Free tool</p>
-              <h3 className="mt-2 text-2xl font-extrabold">Open area & weight calculator</h3>
-              <p className="mt-3 text-ink-2">Enter hole, pitch, thickness and metal. Get open area, kg/m², sheet weight and hole count, and see straight away whether it can be punched or needs laser cutting.</p>
-            </div>
-            <div className="mt-6 grid grid-cols-3 gap-px border border-line bg-line font-mono">
-              {[["Ø5 / P8", "60° stag."], ["35.4%", "open area"], ["10.24", "kg/m² SS 2 mm"]].map(([a, b]) => (
-                <div key={b} className="bg-card p-3"><div className="text-lg font-semibold">{a}</div><div className="text-[11px] text-ink-3">{b}</div></div>
-              ))}
-            </div>
-            <Link href="/tools/perforated-sheet-calculator" className="btn btn-ink mt-6 self-start">Open the calculator →</Link>
-          </div>
+          <Link href="/industries" className="btn btn-ghost">All industries →</Link>
         </div>
-      </section>
-
-      {/* INDUSTRIES */}
-      <section className="wrap mt-24" aria-labelledby="ind-h">
-        <p className="eyebrow">Industries</p>
-        <h2 id="ind-h" className="mt-3 max-w-2xl text-3xl font-extrabold md:text-5xl">Where our sheets end up</h2>
-        <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((ind) => (
-            <Link key={ind.slug} href={`/industries/${ind.slug}`} className="group relative bg-card p-6 transition-colors hover:bg-paper">
-              <div className="mb-5 h-20 overflow-hidden border border-line"><PerfArt art={ind.art} variant="steel" className="h-full w-full opacity-90 transition-transform duration-500 group-hover:scale-110" /></div>
-              <h3 className="text-lg font-bold group-hover:text-cobalt">{ind.name}</h3>
-              <p className="mt-1 line-clamp-2 text-[14px] text-ink-2">{ind.uses.map((u) => u.title).join(" · ")}</p>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((ind, i) => (
+            <Link key={ind.slug} href={`/industries/${ind.slug}`} data-reveal style={{ ["--delay" as string]: `${(i % 4) * 0.07}s` }} className="group relative block aspect-[4/5] overflow-hidden rounded-[18px]">
+              <Photo k={industryMedia[ind.slug] ?? "ps1"} sizes="(min-width: 1024px) 25vw, 50vw" className="duo !absolute inset-0 !rounded-none" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+              <span className="absolute inset-x-5 bottom-5 text-white">
+                <span className="font-mono text-[11px] text-white/55">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-1 block text-xl font-bold leading-tight" style={{ fontStretch: "112%" }}>{ind.name}</span>
+                <span className="mt-2 block max-h-0 overflow-hidden text-[13.5px] leading-snug text-white/70 transition-all duration-500 group-hover:max-h-24">{ind.uses.slice(0, 3).map((u) => u.title).join(" · ")}</span>
+              </span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* WHY / IN-HOUSE */}
-      <section className="wrap mt-24 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <p className="eyebrow">Why buy from the plant</p>
-          <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">One roof. One drawing. Flat sheets.</h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
-            The group is 100% privately owned with zero debt and keeps raw material in stock. That is what lets us take one-off and special jobs, not just tonnage, and keep every step in-house.
-          </p>
+      {/* ───────── INSIDE THE PLANT ───────── */}
+      <section className="wrap mt-28 md:mt-40" aria-labelledby="vid-h">
+        <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end" data-reveal>
+          <div>
+            <p className="label"><span className="n">(08)</span><span>Inside the group</span></p>
+            <h2 id="vid-h" className="display-lg mt-5">See how it&apos;s <span className="serif font-normal">made.</span></h2>
+          </div>
+          <p className="max-w-md text-[17px] leading-relaxed text-ink-2 md:justify-self-end">A short film from the {company.group}: perforation lines, expanded metal and wire mesh, in the family&apos;s own plants.</p>
         </div>
-        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
-          {[
-            ["CNC perforation", "Multi-perforation and coil-to-coil lines for long runs."],
-            ["CNC turret punching", "Any layout, plain margins, mixed shapes."],
-            ["Fibre laser cutting", "Up to 14 mm, no minimum hole."],
-            ["Shearing and bending", "Cut to size and formed in-house."],
-            ["Precision levelling", "Bow and warpage control on every order."],
-            ["Finishing", "Painting, polishing, electroplating, powder coating."],
-            ["Dies and tools", "Special dies, tools and machines developed in-house."],
-            [company.certification, "Group certified quality management."],
-          ].map(([t, d]) => (
-            <li key={t} className="bg-card p-5">
-              <h3 className="flex items-center gap-2 font-bold"><span className="h-2 w-2 rounded-full bg-cobalt" />{t}</h3>
-              <p className="mt-1 text-[14px] text-ink-2">{d}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-12" data-reveal="clip">
+          <VideoPlayer src={FACTORY_VIDEO} poster={photos.unit1.src} label={`${company.group} · plant film`} />
+        </div>
       </section>
 
-      {/* STORY */}
-      <section className="mt-24 bg-ink text-paper">
-        <div className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.3fr]">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[.16em] text-signal">Our story</p>
-            <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">Three generations of making holes in metal</h2>
-            <p className="mt-5 max-w-md text-paper/70">From a wire mesh business in Delhi in 1970 to CNC perforation and fibre lasers in Talawade. Same family, same motto: {company.groupMotto}.</p>
-            <Link href="/about" className="btn mt-8 border border-paper/30 text-paper hover:bg-paper/10">Read our story →</Link>
+      {/* ───────── STORY ───────── */}
+      <section className="on-dark relative mt-28 overflow-hidden bg-graphite text-white md:mt-40">
+        <div className="absolute inset-0 opacity-30"><Image src={photos.plant.src} alt="" fill sizes="100vw" className="object-cover" /></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-graphite via-graphite/90 to-graphite" />
+        <div className="grain" aria-hidden />
+        <div className="wrap relative py-24 md:py-32">
+          <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end" data-reveal>
+            <div>
+              <p className="label"><span className="n">(09)</span><span>Our story</span></p>
+              <h2 className="display-lg mt-5">Three generations <span className="serif font-normal text-white/60">of making holes in metal.</span></h2>
+            </div>
+            <p className="max-w-md text-white/65 md:justify-self-end">From a wire mesh business in Delhi in 1970 to CNC perforation and fibre lasers in Talawade. Same family, same motto: <span className="serif text-white">{company.groupMotto}.</span></p>
           </div>
-          <ol className="relative border-l border-paper/20 pl-8">
-            {timeline.map((t) => (
-              <li key={t.year + t.text} className="relative pb-7 last:pb-0">
-                <span className="absolute -left-[37px] top-1.5 h-[11px] w-[11px] rounded-full border-2 border-signal bg-ink" />
-                <p className="font-mono text-sm text-signal">{t.year}</p>
-                <p className="mt-1 text-paper/85">{t.text}</p>
+          <ol className="mt-16 grid gap-px overflow-hidden rounded-[18px] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {timeline.map((t, i) => (
+              <li key={t.year + t.text} data-reveal style={{ ["--delay" as string]: `${(i % 4) * 0.07}s` }} className="bg-graphite/95 p-6 md:p-7">
+                <p className="font-mono text-[1.65rem] font-semibold text-signal">{t.year}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/75">{t.text}</p>
               </li>
             ))}
           </ol>
+          <Link href="/about" className="btn btn-glass mt-10">Read our story <span className="arr">→</span></Link>
         </div>
       </section>
 
-      {/* GUIDES */}
-      <section className="wrap mt-24" aria-labelledby="guides-h">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      {/* ───────── GALLERY STRIP ───────── */}
+      <section className="mt-28 md:mt-40" aria-labelledby="gal-h">
+        <div className="wrap flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
-            <p className="eyebrow">Buyer guides</p>
-            <h2 id="guides-h" className="mt-3 text-3xl font-extrabold md:text-4xl">Specify it right the first time</h2>
+            <p className="label"><span className="n">(10)</span><span>Gallery</span></p>
+            <h2 id="gal-h" className="display-lg mt-5">Real sheets. <span className="serif font-normal">Real machines.</span></h2>
           </div>
-          <Link href="/guides" className="btn btn-ghost">All guides →</Link>
+          <Link href="/gallery" className="btn btn-ink">Open the gallery <span className="arr">→</span></Link>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {guides.slice(0, 3).map((g) => (
-            <Link key={g.slug} href={`/guides/${g.slug}`} className="plate group p-6 transition hover:border-ink">
-              <p className="font-mono text-[11px] uppercase tracking-[.12em] text-ink-3">{g.readMins} min read</p>
-              <h3 className="mt-3 text-xl font-bold leading-snug group-hover:text-cobalt">{g.title}</h3>
-              <p className="mt-2 text-[15px] text-ink-2">{g.summary}</p>
-            </Link>
-          ))}
+        <div className="mt-12 overflow-hidden" aria-hidden>
+          <div className="marquee gap-4 [animation-duration:70s] hover:[animation-play-state:paused]">
+            {[0, 1].map((r) => (
+              <span key={r} className="flex gap-4 pr-4">
+                {(["turret1", "ps1", "emCeiling", "dimple", "unit2", "ps2", "louver", "laser1", "em1", "steps", "ps3", "trayCnc"] as PhotoKey[]).map((k) => (
+                  <span key={k} className="relative h-[240px] w-[320px] shrink-0 md:h-[300px] md:w-[400px]"><Photo k={k} caption sizes="400px" className="h-full w-full" /></span>
+                ))}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* LOCATIONS */}
-      <section className="wrap mt-24">
-        <div className="plate grid gap-8 p-8 md:grid-cols-[1fr_1.5fr] md:p-10">
-          <div>
-            <p className="eyebrow">Where we supply</p>
-            <h2 className="mt-3 text-2xl font-extrabold md:text-3xl">Made in Talawade. Delivered across Maharashtra and India.</h2>
+      {/* ───────── GUIDES + LOCATIONS ───────── */}
+      <section className="wrap mt-28 grid gap-14 md:mt-40 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
+            <div>
+              <p className="label"><span className="n">(11)</span><span>Buyer guides</span></p>
+              <h2 className="display-md mt-5">Specify it right <span className="serif font-normal">the first time.</span></h2>
+            </div>
+            <Link href="/guides" className="link-u font-semibold">All guides →</Link>
           </div>
-          <ul className="flex flex-wrap content-start gap-2">
+          <div className="mt-10 border-t border-ink/80">
+            {guides.slice(0, 4).map((g) => (
+              <Link key={g.slug} href={`/guides/${g.slug}`} data-reveal className="group grid grid-cols-[1fr_auto] items-center gap-6 border-b border-line py-6">
+                <span>
+                  <span className="block text-xl font-bold leading-snug transition-colors group-hover:text-cobalt" style={{ fontStretch: "108%" }}>{g.title}</span>
+                  <span className="mt-1 block text-[15px] text-ink-2">{g.summary}</span>
+                </span>
+                <span className="font-mono text-[12px] text-ink-3">{g.readMins} min</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div data-reveal className="on-dark relative self-start overflow-hidden rounded-[22px] bg-cobalt p-8 text-white md:p-10">
+          <div className="holes-light absolute inset-0 opacity-70" aria-hidden />
+          <p className="label relative"><span className="n">(12)</span><span>Where we supply</span></p>
+          <h2 className="relative mt-5 text-3xl font-extrabold leading-tight md:text-[2.2rem]" style={{ fontStretch: "115%", letterSpacing: "-0.03em" }}>Made in Talawade. Delivered across Maharashtra and India.</h2>
+          <ul className="relative mt-8 flex flex-wrap gap-2">
             {locations.map((l) => (
-              <li key={l.slug}><Link href={`/locations/${l.slug}`} className="inline-block border border-line-2 px-4 py-2 text-[15px] font-semibold hover:border-cobalt hover:text-cobalt">Perforated sheets in {l.city}</Link></li>
+              <li key={l.slug}><Link href={`/locations/${l.slug}`} className="inline-block rounded-full border border-white/30 px-4 py-2 text-[14.5px] font-semibold transition-colors hover:bg-white hover:text-cobalt">{l.city}</Link></li>
             ))}
           </ul>
         </div>
