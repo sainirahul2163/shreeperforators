@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Shree Perforators design system — "Spec Sheet"
+ * Light, paper-and-ink engineering look with one cobalt accent and a signal-yellow highlight.
+ * Deliberately the opposite of the dark/orange sister sites.
+ */
+@theme {
+  --color-paper: #f4f2ed;
+  --color-paper-2: #ebe7df;
+  --color-card: #fbfaf7;
+  --color-ink: #0e1a2b;
+  --color-ink-2: #3a4657;
+  --color-ink-3: #6b7685;
+  --color-line: #d8d3c8;
+  --color-line-2: #c6c0b3;
+  --color-cobalt: #1f3fd6;
+  --color-cobalt-2: #1530a8;
+  --color-cobalt-soft: #e3e8fb;
+  --color-signal: #f5c518;
+  --color-steel: #8b96a5;
+  --color-wa: #1f9d55;
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius-plate: 2px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
   }
+  ::selection { background: var(--color-signal); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 3px; }
+  h1, h2, h3, .display { font-stretch: 118%; letter-spacing: -0.02em; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .wrap { padding-inline: 32px; } }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--color-ink-3); display: inline-flex; align-items: center; gap: .6em;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--color-cobalt); box-shadow: 0 0 0 3px var(--color-cobalt-soft); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font-weight: 600; font-size: 15px;
+    padding: .85rem 1.25rem; border-radius: var(--radius-plate); transition: background .2s, color .2s, transform .2s, box-shadow .2s; white-space: nowrap; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-cobalt); color: #fff; box-shadow: 0 1px 0 var(--color-cobalt-2), 0 8px 24px -12px rgb(31 63 214 / .7); }
+  .btn-primary:hover { background: var(--color-cobalt-2); }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-ink:hover { background: #1b2a40; }
+  .btn-ghost { border: 1px solid var(--color-line-2); color: var(--color-ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--color-ink); }
+  .btn-wa { background: var(--color-wa); color: #fff; }
+  .btn-wa:hover { background: #18834a; }
+
+  .plate { background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius-plate); }
+  .rule { border-top: 1px solid var(--color-line); }
+  .tick { position: relative; }
+  .tick::before, .tick::after { content: ""; position: absolute; width: 9px; height: 9px; border-color: var(--color-ink-3); }
+  .tick::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+  .tick::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, rgb(14 26 43 / .05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(14 26 43 / .05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .dot-paper {
+    background-image: radial-gradient(rgb(14 26 43 / .14) 1.1px, transparent 1.3px);
+    background-size: 14px 14px;
+  }
+
+  .prose-spec p { color: var(--color-ink-2); line-height: 1.75; margin-block: 0 1.1em; font-size: 17px; }
+  .prose-spec h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; margin: 2.2em 0 .7em; line-height: 1.15; }
+  .prose-spec ul, .prose-spec ol { margin: 0 0 1.2em; padding-left: 1.2em; color: var(--color-ink-2); line-height: 1.7; }
+  .prose-spec ul { list-style: square; }
+  .prose-spec ol { list-style: decimal; }
+  .prose-spec li { margin-bottom: .45em; padding-left: .2em; }
+  .prose-spec li::marker { color: var(--color-cobalt); }
+
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .spec-table th, .spec-table td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .spec-table th { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-3); background: var(--color-paper-2); }
+  .spec-table td { color: var(--color-ink); }
+
+  .link-u { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s; }
+  .link-u:hover { background-size: 100% 1px; }
+
+  .marquee { display: flex; gap: 3rem; width: max-content; animation: marquee 40s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.reveal { animation: reveal .7s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
