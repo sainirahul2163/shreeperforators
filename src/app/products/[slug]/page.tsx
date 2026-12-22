@@ -170,7 +170,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </section>
           )}
 
-          <Faq faqs={p.faqs} title={`${p.name}: common questions`} />
+          <Faq faqs={p.faqs} title={`${p.name}: common questions`} stacked />
 
           {related.length > 0 && (
             <section className="mt-20">
@@ -205,7 +205,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         manufacturer: { "@id": orgId },
         additionalProperty: p.specs.map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
       }} />
-      <CtaBand title={`Need ${p.name.toLowerCase()}?`} />
+      <CtaBand title={`Need ${/^[A-Z]{2,}/.test(p.name) ? p.name : p.name.toLowerCase()}?`} />
     </>
   );
 }

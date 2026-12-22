@@ -29,19 +29,23 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [darkTop, setDarkTop] = useState(pathname === "/");
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  useEffect(() => { setOpen(false); setMega(false); }, [pathname]);
+  useEffect(() => {
+    setOpen(false); setMega(false);
+    setDarkTop(!!document.querySelector("main .on-dark:first-child"));
+  }, [pathname]);
 
-  const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = darkTop && !scrolled && !open;
   const tone = overHero ? "text-white" : "text-ink";
   const shell = overHero
     ? "bg-transparent border-transparent"
-    : "bg-paper/85 border-line backdrop-blur-xl supports-[backdrop-filter]:bg-paper/70";
+    : "bg-paper/95 border-line backdrop-blur-xl supports-[backdrop-filter]:bg-paper/90";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 border-b transition-[background,border-color,color] duration-500 ${shell} ${tone}`}>

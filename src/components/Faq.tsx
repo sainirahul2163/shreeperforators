@@ -1,10 +1,10 @@
 import { JsonLd } from "./JsonLd";
 import { faqSchema } from "@/lib/seo";
 
-export function Faq({ faqs, title = "Questions buyers ask", schema = true }: { faqs: { q: string; a: string }[]; title?: string; schema?: boolean }) {
+export function Faq({ faqs, title = "Questions buyers ask", schema = true, stacked = false }: { faqs: { q: string; a: string }[]; title?: string; schema?: boolean; stacked?: boolean }) {
   if (!faqs.length) return null;
   return (
-    <section aria-labelledby="faq-h" className="mt-24 grid gap-10 lg:grid-cols-[0.8fr_1.4fr]">
+    <section aria-labelledby="faq-h" className={`mt-24 grid gap-10 ${stacked ? "" : "lg:grid-cols-[0.8fr_1.4fr]"}`}>
       <div>
         <p className="label"><span className="n">FAQ</span></p>
         <h2 id="faq-h" className="display-md mt-4 max-w-md">{title}</h2>

@@ -9,15 +9,16 @@ export function PatternSpecimen({ spec, id, className = "" }: { spec: PerfInput;
   const square = (x: number, y: number, k: string) => <rect key={k} x={x - d / 2} y={y - d / 2} width={d} height={d} fill={hole} />;
   const hex = (x: number, y: number, k: string) => {
     const r = d / Math.sqrt(3);
-    const pts = Array.from({ length: 6 }, (_, i) => { const a = (Math.PI / 3) * i; return `${(x + r * Math.cos(a)).toFixed(3)},${(y + r * Math.sin(a)).toFixed(3)}`; });
+    const pts = Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 6 + (Math.PI / 3) * i; return `${(x + r * Math.cos(a)).toFixed(3)},${(y + r * Math.sin(a)).toFixed(3)}`; });
     return <polygon key={k} points={pts.join(" ")} fill={hole} />;
   };
   const one = shape === "square" ? square : shape === "hex" ? hex : circle;
 
   if (shape === "slot") {
-    const w = p, h = pl, sw = d, sl = slotL;
+    // Staggered slots: columns p apart, alternate columns shifted half a row. One slot per p × pl.
+    const w = 2 * p, h = pl, sw = d, sl = slotL;
     const slot = (x: number, y: number, k: string) => <rect key={k} x={x - sw / 2} y={y - sl / 2} width={sw} height={sl} rx={sw / 2} fill={hole} />;
-    tile = { w, h, nodes: [slot(0, 0, "a"), slot(w, 0, "b"), slot(0, h, "c"), slot(w, h, "d"), slot(w / 2, h / 2, "e")] };
+    tile = { w, h, nodes: [slot(0, 0, "a"), slot(w, 0, "b"), slot(0, h, "c"), slot(w, h, "d"), slot(p, h / 2, "e")] };
   } else if (layout === "60" || shape === "hex") {
     const h = p * 0.866;
     tile = { w: p, h: 2 * h, nodes: [one(0, 0, "a"), one(p, 0, "b"), one(0, 2 * h, "c"), one(p, 2 * h, "d"), one(p / 2, h, "e")] };

@@ -53,7 +53,7 @@ export function Footer() {
       </div>
 
       <div className="relative select-none overflow-hidden" aria-hidden>
-        <p className="whitespace-nowrap text-center text-[17.5vw] font-extrabold leading-[.78] tracking-[-0.06em] text-white/[.06]" style={{ fontStretch: "125%" }}>PERFORATORS</p>
+        <p className="whitespace-nowrap text-center text-[13.2vw] font-extrabold leading-[.78] tracking-[-0.06em] text-white/[.06]" style={{ fontStretch: "125%" }}>PERFORATORS</p>
       </div>
 
       <div className="relative border-t border-white/10">
