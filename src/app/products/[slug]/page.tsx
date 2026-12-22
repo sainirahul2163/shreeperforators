@@ -7,6 +7,7 @@ import { industries } from "@/content/industries";
 import { PerfArt } from "@/components/PerfArt";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
+import { StickyQuote, PrintButton } from "@/components/StickyQuote";
 import { productMedia, photos } from "@/content/media";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
@@ -70,7 +71,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Link href={`/get-a-quote?product=${p.slug}`} className="btn btn-primary !pl-6" data-lead="product-quote">Get a quote <span className="arr">→</span></Link>
         <a href={waLink(`Hello Shree Perforators, I need a quote for ${p.name}. My requirement: `)} target="_blank" rel="noopener" className="btn btn-glass" data-lead="product-whatsapp"><WaIcon className="h-5 w-5 text-[#4ade80]" /> WhatsApp</a>
         <a href={`tel:${primaryPhone.tel}`} className="btn btn-glass" data-lead="product-call">{primaryPhone.display}</a>
+        <PrintButton />
       </PageHero>
+      <StickyQuote name={p.name} slug={p.slug} />
 
       {gallery.length > 0 ? (
         <section className="wrap mt-6" aria-label={`${p.name} photos`}>

@@ -25,8 +25,8 @@ export function ProductIndex({ items }: { items: IndexItem[] }) {
         {items.map((p, i) => (
           <li key={p.slug} onMouseEnter={() => setActive(i)}>
             <Link href={`/products/${p.slug}`} className="group relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-4 border-b border-line py-6 md:grid-cols-[4rem_1.3fr_1fr_auto] md:gap-8 md:py-7">
-              <span className="font-mono text-[13px] text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-[1.45rem] font-bold leading-tight transition-[color,transform] duration-500 group-hover:translate-x-2 group-hover:text-cobalt md:text-[2.1rem]" style={{ fontStretch: "118%", letterSpacing: "-0.03em" }}>{p.name}</span>
+              <span className="text-[13px] font-semibold tabular-nums text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[1.45rem] font-bold leading-tight transition-[color,transform] duration-500 group-hover:translate-x-2 group-hover:text-cobalt md:text-[1.75rem]" style={{ letterSpacing: "-0.03em" }}>{p.name}</span>
               <span className="hidden text-[15px] leading-snug text-ink-2 md:block">{p.short}</span>
               <span className="grid h-11 w-11 place-items-center rounded-full border border-line-2 text-ink transition-all duration-500 group-hover:rotate-[-45deg] group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white" aria-hidden>→</span>
             </Link>

@@ -1,52 +1,56 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/standard.css";
-@import "@fontsource-variable/jetbrains-mono/index.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/inter/opsz.css";
 
 /*
- * Shree Perforators — "Graphite & Cobalt"
- * Photography-led. Graphite for the dramatic parts, warm chalk paper for reading,
- * one electric cobalt accent. Wide Archivo for display, an italic serif for voice,
- * mono for numbers. The signature device is the punched hole: a circle grid that
- * reveals images and marks sections. Deliberately unlike the black-and-orange sister sites.
+ * Shree Perforators — v3
+ * Brand: the Jai Shree flame (orange #E84512 + near-black). Clean, industry-standard
+ * typography (Inter, with optical sizing), warm paper for reading, graphite for photo
+ * and video sections. One accent colour: the brand orange.
+ * Token names (cobalt, signal) are kept from v2 so components did not need renaming;
+ * their values are now the brand colours.
  */
 @theme {
   --color-paper: #f2f0eb;
   --color-paper-2: #e8e5de;
   --color-card: #faf9f6;
-  --color-ink: #0b0f15;
-  --color-graphite: #12171f;
-  --color-graphite-2: #1a212b;
+  --color-ink: #111418;
+  --color-graphite: #15191f;
+  --color-graphite-2: #1f252d;
   --color-ink-2: #39424f;
   --color-ink-3: #6b7380;
   --color-line: #d9d5cc;
   --color-line-2: #c3beb3;
-  --color-cobalt: #2a4bff;
-  --color-cobalt-2: #1a35d4;
-  --color-cobalt-soft: #e4e8ff;
-  --color-signal: #c9ff3d;
+  --color-cobalt: #e84512;
+  --color-cobalt-2: #c83a0e;
+  --color-cobalt-soft: #fdeee7;
+  --color-signal: #ff8a5c;
   --color-steel: #8d96a3;
   --color-wa: #1f9d55;
 
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* No monospace face: numbers use Inter's tabular figures. */
+  --font-mono: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-plate: 14px;
+  --radius-plate: 12px;
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
 }
 
 @layer base {
+  :root { --hh: 72px; }
+  @media (min-width: 1024px) { :root { --hh: 110px; } }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
   ::selection { background: var(--color-cobalt); color: #fff; }
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: 0; }
   :focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 3px; border-radius: 4px; }
-  h1, h2, h3, .display { font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
+  h1, h2, h3, .display { letter-spacing: -0.022em; text-wrap: balance; }
   p { text-wrap: pretty; }
 }
 
@@ -55,26 +59,26 @@
   @media (min-width: 768px) { .wrap { padding-inline: 40px; } }
 
   /* Display type */
-  .display-xl { font-size: clamp(3rem, 8.6vw, 8.4rem); line-height: .9; font-weight: 800; font-stretch: 122%; letter-spacing: -0.045em; }
-  .display-lg { font-size: clamp(2.4rem, 5.4vw, 5rem); line-height: .95; font-weight: 800; font-stretch: 118%; letter-spacing: -0.035em; }
-  .display-md { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1; font-weight: 750; font-stretch: 114%; letter-spacing: -0.03em; }
-  .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -0.01em; }
+  .display-xl { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; }
+  .display-lg { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.06; font-weight: 700; letter-spacing: -0.028em; }
+  .display-md { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.022em; }
+  .serif { color: var(--color-ink-3); }
+  .on-dark .serif { color: rgb(255 255 255 / .6); }
 
   /* Section label: "(02) — Products" */
-  .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-3); display: inline-flex; align-items: center; gap: .75rem; }
-  .label .n { color: var(--color-cobalt); }
-  .label::after { content: ""; width: 2.5rem; height: 1px; background: currentColor; opacity: .5; }
-  .on-dark .label { color: rgb(255 255 255 / .55); }
-  .on-dark .label .n { color: var(--color-signal); }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-cobalt); display: inline-flex; align-items: center; gap: .6rem; }
+  .label::before { content: ""; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; }
+  .label .n { display: none; }
+  .on-dark .label { color: var(--color-signal); }
   /* Kept for inner pages that still use it */
-  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-3); }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-cobalt); }
 
   .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; font-weight: 600; font-size: 15px;
-    padding: .9rem 1.35rem; border-radius: 999px; transition: background .25s, color .25s, transform .25s var(--ease-out-expo), box-shadow .25s, border-color .25s; white-space: nowrap; }
+    padding: .85rem 1.3rem; border-radius: 10px; transition: background .25s, color .25s, transform .25s var(--ease-out-expo), box-shadow .25s, border-color .25s; white-space: nowrap; }
   .btn:active { transform: scale(.98); }
-  .btn .arr { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 99px; background: rgb(255 255 255 / .16); transition: transform .35s var(--ease-out-expo); }
-  .btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
-  .btn-primary { background: var(--color-cobalt); color: #fff; box-shadow: 0 10px 30px -12px rgb(42 75 255 / .8); }
+  .btn .arr { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 6px; background: rgb(255 255 255 / .16); transition: transform .35s var(--ease-out-expo); }
+  .btn:hover .arr { transform: translateX(3px); }
+  .btn-primary { background: var(--color-cobalt); color: #fff; box-shadow: 0 10px 24px -12px rgb(232 69 18 / .75); }
   .btn-primary:hover { background: var(--color-cobalt-2); }
   .btn-ink { background: var(--color-ink); color: var(--color-paper); }
   .btn-ink:hover { background: var(--color-graphite-2); }
@@ -89,7 +93,7 @@
 
   .plate { background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius-plate); }
   .rule { border-top: 1px solid var(--color-line); }
-  .chip { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--color-line-2); border-radius: 999px; padding: .4rem .85rem; font-size: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--color-line-2); border-radius: 8px; padding: .4rem .85rem; font-size: 14px; }
 
   /* Punched-hole texture */
   .holes { background-image: radial-gradient(circle at center, rgb(11 15 21 / .13) 1.4px, transparent 1.7px); background-size: 16px 16px; }
@@ -117,7 +121,7 @@
 
   .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .spec-table th, .spec-table td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
-  .spec-table th { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-3); }
+  .spec-table th { font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-ink-3); }
   .spec-table thead th { background: var(--color-paper-2); }
   .spec-table td { color: var(--color-ink); }
   .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
@@ -130,7 +134,7 @@
 
   .marquee { display: flex; width: max-content; animation: marquee 50s linear infinite; }
   .marquee-slow { animation-duration: 80s; }
-  .outline-text { color: transparent; -webkit-text-stroke: 1.2px currentColor; }
+  .outline-text { opacity: .35; }
 }
 
 /* ---------- Motion ---------- */
@@ -182,3 +186,17 @@
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-plus { transform: rotate(45deg); }
+
+/* ---------- Print: product pages print as a clean spec sheet ---------- */
+@media print {
+  header, footer, .no-print, nav[aria-label="On this page"], .btn { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  main { padding-top: 0 !important; }
+  .on-dark { background: #fff !important; color: #000 !important; margin-top: 0 !important; padding-top: 0 !important; }
+  .on-dark * { color: #000 !important; }
+  .on-dark img, .on-dark .grain { display: none !important; }
+  .on-dark .spec-table th, .on-dark .spec-table td { color: #000 !important; border-color: #ccc !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .photo { break-inside: avoid; }
+  @page { margin: 14mm; }
+}

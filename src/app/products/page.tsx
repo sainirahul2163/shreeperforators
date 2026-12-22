@@ -37,7 +37,7 @@ export default function ProductsPage() {
                         : <PerfArt art={p.art} className="h-full w-full transition-transform duration-[1.2s] group-hover:scale-105" />}
                       <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/85 text-ink backdrop-blur transition-all duration-500 group-hover:rotate-[-45deg] group-hover:bg-cobalt group-hover:text-white">→</span>
                     </span>
-                    <h3 className="mt-5 text-[1.45rem] font-bold leading-tight group-hover:text-cobalt" style={{ fontStretch: "112%", letterSpacing: "-0.02em" }}>{p.name}</h3>
+                    <h3 className="mt-5 text-[1.45rem] font-bold leading-tight group-hover:text-cobalt" style={{ letterSpacing: "-0.02em" }}>{p.name}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{p.short}</p>
                   </Link>
                 );

@@ -117,7 +117,7 @@ export function Calculator() {
           ].map(([k, v]) => (
             <div key={k} className="p-4">
               <dt className="font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-3">{k}</dt>
-              <dd className="mt-1 text-xl font-bold tabular-nums" style={{ fontStretch: "110%" }}>{v}</dd>
+              <dd className="mt-1 text-xl font-bold tabular-nums">{v}</dd>
             </div>
           ))}
         </dl>

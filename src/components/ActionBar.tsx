@@ -14,10 +14,10 @@ export function ActionBar() {
   return (
     <>
       <a href={waLink()} target="_blank" rel="noopener" data-lead="whatsapp-float" aria-label="Chat on WhatsApp"
-        className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-wa text-white shadow-lg shadow-ink/20 transition hover:scale-105 md:flex">
+        className="no-print fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-wa text-white shadow-lg shadow-ink/20 transition hover:scale-105 md:flex">
         <WaIcon className="h-7 w-7" />
       </a>
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-line bg-paper/95 backdrop-blur md:hidden">
+      <div className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-line bg-paper/95 backdrop-blur md:hidden">
         <a href={`tel:${primaryPhone.tel}`} data-lead="call-bar" className="flex flex-col items-center gap-0.5 py-2.5 text-[12px] font-semibold">
           <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
           Call

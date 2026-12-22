@@ -11,17 +11,17 @@ export default function OG() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#f2f0eb", color: "#0b0f15", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 64, width: 680 }}>
-          <div style={{ fontSize: 22, letterSpacing: 4, color: "#6b7685" }}>JAI SHREE GROUP · PUNE · SINCE 1970</div>
+          <div style={{ fontSize: 22, letterSpacing: 4, color: "#6b7685" }}>PRECISION • QUALITY • INNOVATION</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1 }}>Metal sheet</div>
-            <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: "#2a4bff" }}>perforators</div>
+            <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: "#e84512" }}>perforators</div>
             <div style={{ fontSize: 30, marginTop: 20, color: "#3a4657" }}>Perforated sheets up to 12 mm · Laser cutting up to 14 mm</div>
           </div>
           <div style={{ fontSize: 30, fontWeight: 800 }}>SHREE PERFORATORS</div>
         </div>
         <div style={{ display: "flex", position: "relative", width: 520, height: 630, background: "#c7ced8" }}>
           {holes.map((h, i) => (
-            <div key={i} style={{ position: "absolute", left: h.x, top: h.y, width: 34, height: 34, borderRadius: 34, background: h.hl ? "#c9ff3d" : "#0b0f15" }} />
+            <div key={i} style={{ position: "absolute", left: h.x, top: h.y, width: 34, height: 34, borderRadius: 34, background: h.hl ? "#e84512" : "#0b0f15" }} />
           ))}
         </div>
       </div>

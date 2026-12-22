@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen pb-16 antialiased md:pb-0">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
         <Header />
-        <main id="main" className="pt-[72px]">{children}</main>
+        <main id="main" className="pt-[var(--hh)]">{children}</main>
         <Footer />
         <ActionBar />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />

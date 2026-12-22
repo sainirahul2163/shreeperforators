@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
+import { Feasibility } from "@/components/Feasibility";
 import { CtaBand } from "@/components/CtaBand";
 import { buildMetadata } from "@/lib/seo";
 import { company, limits } from "@/lib/site";
@@ -44,6 +45,11 @@ export default function CapabilitiesPage() {
             <tbody>{rows.map((r) => <tr key={r[0]}><td className="font-semibold">{r[0]}</td><td className="font-mono text-[13px]">{r[1]}</td><td className="text-ink-2">{r[2]}</td></tr>)}</tbody>
           </table>
         </div>
+        <section className="mt-16" aria-labelledby="feas-h">
+          <p className="label">Free check</p>
+          <h2 id="feas-h" className="display-md mt-3">Can we make your part?</h2>
+          <div className="plate mt-6 p-6 md:p-8"><Feasibility /></div>
+        </section>
         <section className="prose-spec mt-14 max-w-3xl">
           <h2>Materials</h2>
           <p>Carbon steel, stainless steel, aluminium, galvanised steel, copper, brass and titanium. PVC and PP sheet can also be perforated. Expanded metal is also made in nickel sheet.</p>

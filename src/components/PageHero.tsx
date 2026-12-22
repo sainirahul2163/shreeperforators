@@ -14,7 +14,7 @@ export function PageHero({ crumbs, label, title, intro, photo, children, aside }
 }) {
   const p = photo ? photos[photo] : null;
   return (
-    <section className="on-dark relative -mt-[72px] overflow-hidden bg-graphite pt-[72px] text-white">
+    <section className="on-dark relative -mt-[var(--hh)] overflow-hidden bg-graphite pt-[var(--hh)] text-white">
       {p && (
         <div className="absolute inset-0">
           <Image src={p.src} alt="" fill priority sizes="100vw" className="ken object-cover opacity-45" />
