@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHero
         crumbs={[{ name: "About", path: "/about" }]}
         label="Our story"
-        title={<>A family that has made holes in metal <span className="serif font-normal text-white/70">since 1980.</span></>}
+        title={<>A family that has made holes in metal <span className="serif text-white/70">since 1980.</span></>}
         photo="plant"
         intro={<p>{company.name} is the Talawade, Pune unit of the {company.group}. The group makes perforated sheets, laser cut parts, turret punched parts, expanded metal, welded mesh, crimped mesh, wire mesh and demister pads from plants in Mumbai and Pune.</p>}
       />
@@ -51,7 +51,7 @@ export default function AboutPage() {
           {[
             ["Vision", "Grow sales and production of our core products and give customers the best quality."],
             ["Mission", "Quality, timely delivery and good service on every order."],
-            ["Quality", `${company.certification} certified group, with a focus on reducing rejections through trained operators and supervisors.`],
+            ["Quality", `${company.certification} certified company, with a focus on reducing rejections through trained operators and supervisors.`],
           ].map(([t, d]) => (
             <div key={t} className="plate p-8" data-reveal><p className="font-mono text-[12px] uppercase tracking-[.08em] text-cobalt">{t}</p><p className="mt-4 text-xl leading-snug text-ink">{d}</p></div>
           ))}

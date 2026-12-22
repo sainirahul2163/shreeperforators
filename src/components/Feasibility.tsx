@@ -22,7 +22,7 @@ export function Feasibility({ dark = false }: { dark?: boolean }) {
     const tooBig = a > limits.maxSheetMm.w || b > limits.maxSheetMm.l;
     if (th > limits.maxLaserThicknessMm) return { tone: "no", title: "Thicker than our machines take", text: `We punch up to ${limits.maxPerforationThicknessMm} mm and laser cut up to ${limits.maxLaserThicknessMm} mm. Call us to talk through options.` };
     const size = tooBig ? ` The sheet is larger than our ${limits.maxSheetMm.w} × ${limits.maxSheetMm.l} mm maximum, so we would make it in panels.` : "";
-    if (th <= limits.maxPerforationThicknessMm && d >= th) return { tone: "ok", title: "Yes, we can punch this", text: `A ${d} mm hole in ${th} mm ${metal.toLowerCase()} is within our CNC punching range, the most economical way to perforate.${size}` };
+    if (th <= limits.maxPerforationThicknessMm && d >= th) return { tone: "ok", title: "Yes, we can punch this", text: `A ${d} mm hole in ${th} mm ${metal.replace(/ \(.*\)/, "").toLowerCase()} is within our CNC punching range, the most economical way to perforate.${size}` };
     if (d > 0 && d < th) return { tone: "laser", title: "Yes, by laser cutting", text: `A hole smaller than the thickness cannot be punched cleanly, so we would laser cut it. Our fibre laser takes up to ${limits.maxLaserThicknessMm} mm.${size}` };
     return { tone: "laser", title: "Yes, by laser cutting", text: `Above ${limits.maxPerforationThicknessMm} mm we laser cut instead of punching, up to ${limits.maxLaserThicknessMm} mm.${size}` };
   }, [metal, t, hole, w, l]);
@@ -34,8 +34,8 @@ export function Feasibility({ dark = false }: { dark?: boolean }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-stretch">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <label className="col-span-2 block sm:col-span-3"><span className={`text-[13px] font-semibold ${lbl}`}>Metal</span>
+      <div className="grid grid-cols-2 gap-4">
+        <label className="col-span-2 block"><span className={`text-[13px] font-semibold ${lbl}`}>Metal</span>
           <select value={metal} onChange={(e) => setMetal(e.target.value)} className={input}>{METALS.map((m) => <option key={m} className="text-ink">{m}</option>)}</select>
         </label>
         <label className="block"><span className={`text-[13px] font-semibold ${lbl}`}>Thickness (mm)</span><input inputMode="decimal" value={t} onChange={(e) => setT(e.target.value)} className={input} /></label>

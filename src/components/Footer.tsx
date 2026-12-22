@@ -116,7 +116,7 @@ export function Footer() {
       </div>
 
       <div className="mt-12 border-t border-white/10">
-        <div className="wrap flex flex-col gap-4 py-6 pb-24 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between md:pb-6">
+        <div className="wrap flex flex-col gap-4 py-6 pb-24 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between md:pb-6 lg:pr-20">
           <p>© {new Date().getFullYear()} {company.name}. A {company.group} company.</p>
           <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {company.sisterSites.map((s) => <a key={s.url} href={s.url} className="link-u" rel="noopener">{s.name}</a>)}

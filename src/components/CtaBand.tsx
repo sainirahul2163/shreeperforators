@@ -16,7 +16,7 @@ export function CtaBand({ title = "Send a drawing. Get a price.", text = "DXF, P
             <p className="label"><span className="n">RFQ</span><span>Request for quote</span></p>
             <h2 className="display-lg mt-5">{title}</h2>
             <p className="mt-5 max-w-xl text-white/70">{text}</p>
-            <p className="mt-8 font-mono text-[12px] text-white/45">{company.address.locality}, {company.address.city} · {company.certification} group</p>
+            <p className="mt-8 font-mono text-[12px] text-white/45">{company.address.locality}, {company.address.city} · {company.certification} certified company</p>
           </div>
           <div className="flex flex-col justify-end gap-3">
             <Link href="/get-a-quote" className="btn btn-primary justify-between !py-4 !pl-6 text-base" data-lead="cta-quote">Build your quote <span className="arr">→</span></Link>

@@ -31,7 +31,7 @@ Rank on page 1 of Google India for buyers searching for perforated sheets, metal
 |---|---|---|
 | jaishreegroup.com | Group corporate site, all units | Dark, orange, hexagon mesh |
 | jaishreeind.com | Mumbai (Bhayandar) plant, "built to drawing", pattern designer | Dark, orange, bold uppercase grotesk |
-| **shreeperforators.com (this)** | **Pune (Talawade) plant: metal sheet perforators, full product catalogue, buyer tools** | **Light "spec sheet": paper and ink, cobalt accent, engineering-drawing details, mono numerals** |
+| **shreeperforators.com (this)** | **Pune (Talawade) plant: metal sheet perforators, full product catalogue, buyer tools** | **Graphite and warm paper, Jai Shree flame orange as the one accent, factory-film hero, buyer tools up front (see 07-design-system)** |
 
 Content is written fresh for this site so it does not duplicate the sister sites.
 

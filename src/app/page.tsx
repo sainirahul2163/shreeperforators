@@ -162,7 +162,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
             <p className="label"><span>Product index</span></p>
-            <h2 id="prod-h" className="display-lg mt-5 max-w-3xl">Everything with holes in it, <span className="serif font-normal text-ink-2">made under one roof.</span></h2>
+            <h2 id="prod-h" className="display-lg mt-5 max-w-3xl">Everything with holes in it, <span className="serif text-ink-2">made under one roof.</span></h2>
           </div>
           <Link href="/products" className="btn btn-ink">All {products.length} products <span className="arr">→</span></Link>
         </div>
@@ -174,7 +174,7 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end" data-reveal>
           <div>
             <p className="label"><span>In-house processes</span></p>
-            <h2 id="cap-h" className="display-lg mt-5">One plant. <span className="serif font-normal">Every step.</span></h2>
+            <h2 id="cap-h" className="display-lg mt-5">One plant. <span className="serif">Every step.</span></h2>
           </div>
           <p className="max-w-md text-[17px] leading-relaxed text-ink-2 md:justify-self-end">Perforating, cutting, shearing, bending, levelling and finishing all happen here. That is why we can take one-off and special jobs, not just tonnage.</p>
         </div>
@@ -200,7 +200,7 @@ export default function Home() {
           <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end" data-reveal>
             <div>
               <p className="label"><span>Pattern library</span></p>
-              <h2 id="pat-h" className="display-lg mt-5">Pick a pattern. <span className="serif font-normal text-white/60">See the open area.</span></h2>
+              <h2 id="pat-h" className="display-lg mt-5">Pick a pattern. <span className="serif text-white/60">See the open area.</span></h2>
             </div>
             <p className="max-w-md text-[17px] leading-relaxed text-white/65 md:justify-self-end">Each swatch is drawn to scale from its hole size and pitch, over a 100 mm square. The open area is calculated, not guessed. Need something else? Any pitch our tooling allows, or laser cut.</p>
           </div>
@@ -242,7 +242,7 @@ export default function Home() {
       <section className="wrap mt-28 md:mt-40" aria-labelledby="how-h">
         <div data-reveal>
           <p className="label"><span>How ordering works</span></p>
-          <h2 id="how-h" className="display-lg mt-5 max-w-3xl">Drawing to dispatch <span className="serif font-normal">in three steps.</span></h2>
+          <h2 id="how-h" className="display-lg mt-5 max-w-3xl">Drawing to dispatch <span className="serif">in three steps.</span></h2>
         </div>
         <ol className="mt-14 grid gap-4 md:grid-cols-3">
           {[
@@ -264,7 +264,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
             <p className="label"><span>Industries</span></p>
-            <h2 id="ind-h" className="display-lg mt-5">Where our sheets <span className="serif font-normal">end up.</span></h2>
+            <h2 id="ind-h" className="display-lg mt-5">Where our sheets <span className="serif">end up.</span></h2>
           </div>
           <Link href="/industries" className="btn btn-ghost">All industries →</Link>
         </div>
@@ -287,7 +287,7 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end" data-reveal>
           <div>
             <p className="label"><span>Inside the group</span></p>
-            <h2 id="vid-h" className="display-lg mt-5">See how it&apos;s <span className="serif font-normal">made.</span></h2>
+            <h2 id="vid-h" className="display-lg mt-5">See how it&apos;s <span className="serif">made.</span></h2>
           </div>
           <p className="max-w-md text-[17px] leading-relaxed text-ink-2 md:justify-self-end">A short film from the {company.group}: perforation lines, expanded metal and wire mesh, in the family&apos;s own plants.</p>
         </div>
@@ -305,7 +305,7 @@ export default function Home() {
           <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end" data-reveal>
             <div>
               <p className="label"><span>Our story</span></p>
-              <h2 className="display-lg mt-5">Three generations <span className="serif font-normal text-white/60">of making holes in metal.</span></h2>
+              <h2 className="display-lg mt-5">Three generations <span className="serif text-white/60">of making holes in metal.</span></h2>
             </div>
             <p className="max-w-md text-white/65 md:justify-self-end">From a wire mesh business in Delhi in 1970 to CNC perforation and fibre lasers in Talawade. Same family, same motto: <span className="serif text-white">{company.groupMotto}.</span></p>
           </div>
@@ -326,7 +326,7 @@ export default function Home() {
         <div className="wrap flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
             <p className="label"><span>Gallery</span></p>
-            <h2 id="gal-h" className="display-lg mt-5">Real sheets. <span className="serif font-normal">Real machines.</span></h2>
+            <h2 id="gal-h" className="display-lg mt-5">Real sheets. <span className="serif">Real machines.</span></h2>
           </div>
           <Link href="/gallery" className="btn btn-ink">Open the gallery <span className="arr">→</span></Link>
         </div>
@@ -349,7 +349,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
             <div>
               <p className="label"><span>Buyer guides</span></p>
-              <h2 className="display-md mt-5">Specify it right <span className="serif font-normal">the first time.</span></h2>
+              <h2 className="display-md mt-5">Specify it right <span className="serif">the first time.</span></h2>
             </div>
             <Link href="/guides" className="link-u font-semibold">All guides →</Link>
           </div>

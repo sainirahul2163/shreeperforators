@@ -104,7 +104,7 @@ export const industryMedia: Record<string, PhotoKey> = {
   furniture: "ps14w",
   "fabrication-engineering": "turret2",
   filtration: "fineBlank",
-  "food-pharma": "roundBlank",
+  "food-pharma": "tray",
   appliances: "ps6",
 };
 

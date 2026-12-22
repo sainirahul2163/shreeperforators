@@ -21,7 +21,7 @@ export default function GalleryPage() {
       <PageHero
         crumbs={[{ name: "Gallery", path: "/gallery" }]}
         label="Gallery"
-        title={<>Real sheets. <span className="serif font-normal text-white/70">Real machines.</span></>}
+        title={<>Real sheets. <span className="serif text-white/70">Real machines.</span></>}
         intro={<p>Perforated sheets, expanded metal, laser cut and turret punched parts made by the {company.group}, and the plants they come from.</p>}
         photo="turretWide"
       />

@@ -14,6 +14,7 @@ Built with Next.js 15, React 19, TypeScript and Tailwind CSS v4.
 | [Pages plan](docs/04-pages-plan.md) | Sitemap, templates, keyword/title/H1 per page |
 | [Content sources & gaps](docs/05-content-sources.md) | Where every fact came from, what the client must supply |
 | [Launch checklist](docs/06-launch-checklist.md) | Before, during and after launch |
+| [Design system](docs/07-design-system.md) | Logo, colours, type, hero film, buyer tools |
 
 ## Run locally
 

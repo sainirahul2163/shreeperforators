@@ -39,6 +39,7 @@
   :root { --hh: 72px; }
   @media (min-width: 1024px) { :root { --hh: 110px; } }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  [id] { scroll-margin-top: calc(var(--hh, 72px) + 16px); }
   body {
     background: var(--color-paper);
     color: var(--color-ink);

@@ -9,6 +9,8 @@
 - [ ] Privacy page reviewed.
 - [ ] GTM container created with GA4 + conversion events: `generate_lead` (form) and `lead_click` (call / WhatsApp).
 - [ ] Lighthouse mobile ≥ 90 for performance, accessibility, SEO.
+- [ ] Export a short hero-loop.mp4 (3–4 MB) into `public/` and point `FACTORY_VIDEO` in `src/content/media.ts` at it, so the home hero no longer streams the group film.
+- [ ] Swap in the client's original logo artwork if available.
 
 ## Launch day (if keeping shreeperforators.com)
 - [ ] Point DNS to the host; HTTPS working on apex and www, one redirects to the other.

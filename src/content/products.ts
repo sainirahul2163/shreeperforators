@@ -60,7 +60,7 @@ export const products: Product[] = [
     category: "Perforated sheet",
     metaTitle: "Metal Perforated Sheet Manufacturer in Pune | Shree Perforators",
     metaDescription:
-      "Metal perforated sheets in MS, SS, aluminium, GI, copper and brass. CNC perforation up to 12 mm, sheets up to 2200 × 4000 mm. ISO 9001:2015 group. Get a quote from Talawade, Pune.",
+      "Metal perforated sheets in MS, SS, aluminium, GI, copper and brass. CNC perforation up to 12 mm, sheets up to 2200 × 4000 mm. ISO 9001:2015 certified. Get a quote from Talawade, Pune.",
     h1: "Metal perforated sheets, punched to your hole, pitch and size",
     primaryKeyword: "metal perforated sheet manufacturer in Pune",
     keywords: ["metal perforated sheets", "perforated sheet manufacturer", "metal sheet perforators", "perforated metal sheet Pune", "perforated plates", "perforated screens"],

@@ -6,7 +6,7 @@
 |---|---|---|
 | Framework | Next.js 15 (App Router), React 19, TypeScript | Static generation for SEO, one route handler for leads, same family as jaishreeind.com |
 | Styling | Tailwind CSS v4 with a custom theme (`src/app/globals.css`) | Small CSS, design tokens in one place |
-| Fonts | Archivo (variable, width axis) and JetBrains Mono, self-hosted via `@fontsource-variable` | No third-party font requests, no layout shift |
+| Fonts | Inter Variable, self-hosted via `@fontsource-variable/inter` | No third-party font requests, no layout shift |
 | Images | Generated SVG (`PerfArt`, `HeroDrawing`) + dynamic OG image (`next/og`) | Fast, sharp, no stock photos; swap in real photos later |
 | Hosting | Vercel (recommended) or any Node 20+ server | Static pages on CDN, `/api/enquiry` as a serverless function |
 | Analytics | Google Tag Manager (optional, `NEXT_PUBLIC_GTM_ID`) | GA4 / Ads conversion tags managed without code changes |

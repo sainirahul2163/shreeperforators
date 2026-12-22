@@ -54,7 +54,7 @@ export function HeroVideo({ poster, posterAlt, src, start, end }: { poster: stri
         />
       )}
       {ready && (
-        <button type="button" onClick={toggle} className="absolute bottom-6 right-6 z-20 hidden items-center gap-2 rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-[12px] font-medium text-white/85 backdrop-blur-md hover:bg-black/50 md:flex" aria-label={paused ? "Play background video" : "Pause background video"}>
+        <button type="button" onClick={toggle} className="absolute right-6 top-[calc(var(--hh)+1rem)] z-20 hidden items-center gap-2 rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-[12px] font-medium text-white/85 backdrop-blur-md hover:bg-black/50 md:flex" aria-label={paused ? "Play background video" : "Pause background video"}>
           {paused ? (
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden><path d="M7 5v14l12-7z" /></svg>
           ) : (

@@ -18,7 +18,8 @@ Rule for this site: **no invented facts.** Every company claim comes from one of
 | Phones | +91 93706 06017, +91 93202 04156, +91 93733 24492 | jaishreegroup.com (first), shreeperforators.com (all) |
 | Email | shreeperforator@gmail.com | jaishreegroup.com |
 | WhatsApp | +91 93706 06017 | jaishreegroup.com WhatsApp link |
-| Certification | ISO 9001:2015 (group) | all three |
+| Certification | ISO 9001:2015. The current shreeperforators.com header reads "An ISO 9001 : 2015 Certified Company" | all three |
+| Tagline | "Precision • Quality • Innovation" | shreeperforators.com |
 | History | 1970 Delhi wire mesh (Tejaram Jangid); 1980 perforation & expanded metal; Bhayander plant (Inder & Shyam Jangid); 1997 Talawade (Raichand Jangid); 2006 bigger plant; 2009 crimped mesh & vibrating screen plant; 2013 CNC; 2015 welded mesh + fibre laser | profile page, jaishreegroup.com |
 | Limits | Punching up to 12 mm; laser up to 14 mm; expanded metal up to 6 mm; max sheet 2200 × 4000 mm; hole ≥ thickness | product pages, jaishreeind.com |
 | Materials | MS/carbon steel, SS, aluminium, GI, copper, brass, titanium, PVC, PP (+ nickel for expanded) | product pages |
@@ -46,7 +47,8 @@ Rule for this site: **no invented facts.** Every company claim comes from one of
 2. **Lead destination**: email address(es) for enquiries, and / or a Google Sheet / CRM webhook.
 3. **WhatsApp number** for leads (currently +91 93706 06017).
 4. **Photos**: plant exterior, each machine (perforation press, turret, laser, leveller), 10–20 product close-ups, finished jobs on site, team. Real photos lift trust and image search traffic.
-5. **Logo** files (current site uses `logo4.png`); the new site uses a placeholder punched-plate mark.
+5. **Logo** files. The new site redraws the Jai Shree flame from the group site's vector and sets the name and "An ISO 9001:2015 Certified Company" as on the current site header; original artwork files would let us match it exactly.
+5a. A short hero clip (or permission to cut one from the group film) hosted in this repo.
 6. **Working hours** (for Google and schema).
 7. **GST number and legal entity name** for the footer / schema.
 8. Certificates: ISO 9001:2015 certificate copy (and OHSMS / EMS if valid).
