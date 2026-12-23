@@ -11,6 +11,7 @@
 - [ ] Lighthouse mobile ≥ 90 for performance, accessibility, SEO.
 - [ ] Export a short hero-loop.mp4 (3–4 MB) into `public/` and point `FACTORY_VIDEO` in `src/content/media.ts` at it, so the home hero no longer streams the group film.
 - [ ] Swap in the client's original logo artwork if available.
+- [ ] Self-host the eight Unsplash industry photos (list in docs/05) or replace them with the client's own application photos.
 
 ## Launch day (if keeping shreeperforators.com)
 - [ ] Point DNS to the host; HTTPS working on apex and www, one redirects to the other.

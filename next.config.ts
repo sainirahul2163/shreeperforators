@@ -28,7 +28,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     // Jai Shree Group gallery (same storage jaishreegroup.com uses). Replace with own photos when supplied.
-    remotePatterns: [{ protocol: "https", hostname: "myhqzpnxwyytqtgoxldy.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "myhqzpnxwyytqtgoxldy.supabase.co", pathname: "/storage/v1/object/public/**" },
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" },
+    ],
   },
   async redirects() {
     return legacy.map(([source, destination]) => ({ source, destination, permanent: true }));

@@ -57,6 +57,17 @@ const capabilities: { k: PhotoKey; n: string; t: string; d: string; href: string
   { k: "trayWide", n: "05", t: "Fabricated parts", d: "Cable trays, screens and custom perforated parts.", href: "/products/perforated-cable-tray", span: "md:col-span-3" },
 ];
 
+const industryLayout: { slug: string; span: string }[] = [
+  { slug: "architecture-construction", span: "md:col-span-2 md:row-span-2" },
+  { slug: "automotive", span: "" },
+  { slug: "appliances", span: "" },
+  { slug: "fabrication-engineering", span: "md:col-span-2" },
+  { slug: "acoustics", span: "" },
+  { slug: "filtration", span: "" },
+  { slug: "food-pharma", span: "" },
+  { slug: "furniture", span: "" },
+];
+
 export default function Home() {
   const indexItems = products.slice(0, 10).map((p) => {
     const k = productMedia[p.slug]?.hero;
@@ -268,25 +279,44 @@ export default function Home() {
       </section>
 
       {/* ───────── INDUSTRIES ───────── */}
-      <section className="wrap mt-28 md:mt-40" aria-labelledby="ind-h">
-        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
-          <div>
-            <p className="label"><span>Industries</span></p>
-            <h2 id="ind-h" className="display-lg mt-5">Where our sheets <span className="serif">end up.</span></h2>
+      <section className="on-dark mt-28 bg-ink py-24 text-white md:mt-40 md:py-32" aria-labelledby="ind-h">
+        <div className="wrap">
+          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end" data-reveal>
+            <div>
+              <p className="label"><span>Industries</span></p>
+              <h2 id="ind-h" className="display-lg mt-5">Where our sheets <span className="serif">end up.</span></h2>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/65">From car exhausts to building facades, washing machine drums to grain screens. Eight industries buy from us for one reason: the holes are exactly where the drawing says.</p>
+            </div>
+            <Link href="/industries" className="btn btn-glass justify-self-start md:justify-self-end">All industries <span className="arr" aria-hidden>→</span></Link>
           </div>
-          <Link href="/industries" className="btn btn-ghost">All industries →</Link>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((ind, i) => (
-            <Link key={ind.slug} href={`/industries/${ind.slug}`} data-reveal style={{ ["--delay" as string]: `${(i % 4) * 0.07}s` }} className="group relative block aspect-[4/5] overflow-hidden rounded-[18px]">
-              <Photo k={industryMedia[ind.slug] ?? "ps1"} sizes="(min-width: 1024px) 25vw, 50vw" className="duo !absolute inset-0 !rounded-none" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
-              <span className="absolute inset-x-5 bottom-5 text-white">
-                <span className="block text-xl font-bold leading-tight">{ind.name}</span>
-                <span className="mt-2 block max-h-0 overflow-hidden text-[13.5px] leading-snug text-white/70 transition-all duration-500 group-hover:max-h-24">{ind.uses.slice(0, 3).map((u) => u.title).join(" · ")}</span>
-              </span>
-            </Link>
-          ))}
+
+        {/* phones: swipeable cards; tablets and up: bento grid */}
+        <div className="mt-12 md:mx-auto md:max-w-[1320px] md:px-10">
+          <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:grid md:grid-flow-dense md:grid-cols-4 md:auto-rows-[230px] md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:auto-rows-[270px] [&::-webkit-scrollbar]:hidden">
+            {industryLayout.map(({ slug, span }, i) => {
+              const ind = industries.find((x) => x.slug === slug);
+              if (!ind) return null;
+              const big = span.includes("row-span-2");
+              return (
+                <li key={slug} className={`w-[78vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none ${span}`} data-reveal style={{ ["--delay" as string]: `${(i % 4) * 0.06}s` }}>
+                  <Link href={`/industries/${slug}`} className="group relative block h-[420px] overflow-hidden rounded-[20px] bg-graphite md:h-full">
+                    <Photo k={industryMedia[slug] ?? "ps1"} sizes={big ? "(min-width: 768px) 50vw, 80vw" : "(min-width: 768px) 25vw, 80vw"} className="!absolute inset-0 !rounded-none" imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/0" />
+                    <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-[.12em] text-white/85 backdrop-blur-md">{photos[industryMedia[slug] ?? "ps1"].caption}</span>
+                    <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
+                      <span className="min-w-0">
+                        <span className={`block font-bold leading-tight ${big ? "text-[1.6rem] md:text-[2.1rem]" : "text-[1.35rem]"}`}>{ind.name}</span>
+                        <span className="mt-2 block text-[13.5px] leading-snug text-white/70">{ind.uses.slice(0, big ? 3 : 2).map((u) => u.title).join(" · ")}</span>
+                      </span>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15 backdrop-blur-md transition-colors duration-300 group-hover:bg-cobalt" aria-hidden>→</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-4 px-5 text-[12px] text-white/40 md:px-0">Scene photos: Unsplash, under the Unsplash License. They show where perforated metal is used, not our own jobs.</p>
         </div>
       </section>
 

@@ -60,3 +60,20 @@ Rule for this site: **no invented facts.** Every company claim comes from one of
 - Photos come from the Jai Shree Group: local copies from the group site repo and the group gallery in Supabase storage (captions there read "manufactured at Jai Shree Group, Pune"). They are captioned on this site only by what they show, never as a specific customer job.
 - The factory film is the group film used on jaishreegroup.com.
 - Gap: no photos yet that are confirmed as the Talawade, Pune plant itself. Ask the client for plant, machine and product photos.
+
+## Industry scene photos (Unsplash)
+
+The eight industry tiles use free photos from Unsplash under the Unsplash License (free for commercial use, no attribution required). They show where perforated metal and mesh are used, not Shree Perforators' own jobs, and the home page says so under the grid. Source pages: unsplash.com/photos/ + id.
+
+| Industry | Unsplash id | Shows |
+|---|---|---|
+| Construction & Architecture | stqZG5J0dOI | Perforated metal screen on a building |
+| Automotive | uoMRXrDu4gQ | Exhaust tip with a mesh insert |
+| Washing Machines & Appliances | ykivphUagM4 | Washing machine drum |
+| Fabrication & Engineering | 6Ips_2SI-qE | Welding over a perforated part |
+| Acoustics | DM5EfkVVIlA | Perforated grille surface |
+| Filters & Screens | z6CcN8rlftY | Woven mesh screen |
+| Food Processing & Pharma | FJGZFxtQWko | Grain harvest |
+| Furniture | LEHO12-N5TU | Perforated metal chair |
+
+Before launch: download these into `public/images/` (or swap in the client's own application photos) so the site does not depend on Unsplash's CDN.

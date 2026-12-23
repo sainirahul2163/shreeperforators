@@ -21,7 +21,29 @@ const remote = (name: string, alt: string, wide = false, caption?: string): Phot
   caption,
 });
 
+/**
+ * Industry scene photos from Unsplash, free to use under the Unsplash License
+ * (https://unsplash.com/license). They show where perforated sheet and mesh are used,
+ * not Shree Perforators' own jobs, so captions never claim them as our work.
+ * Source page for each: https://unsplash.com/photos/<id>. See docs/05-content-sources.md.
+ */
+const UN = (photo: string, alt: string, caption: string): Photo => ({
+  src: `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=1800&h=1200&q=80`,
+  alt,
+  w: 1800,
+  h: 1200,
+  caption,
+});
+
 export const photos = {
+  indArchitecture: UN("photo-1774527306628-a66bf7a6fdba", "Perforated metal screen on a building, in a green frame", "Perforated facade screen"),
+  indAutomotive: UN("photo-1691706268935-79f076368283", "Car exhaust tip with a honeycomb mesh insert", "Exhaust with mesh insert"),
+  indAppliances: UN("photo-1761079976271-3a78f547ca67", "Inside a stainless steel washing machine drum with perforated walls", "Washing machine drum"),
+  indFabrication: UN("photo-1738162837408-5fbf53f0b97a", "Welding sparks over a perforated steel part in a workshop", "Welding a perforated part"),
+  indAcoustics: UN("photo-1775135999585-038ef9c4e37d", "Dark perforated metal surface with deep circular holes, like a speaker grille", "Perforated grille"),
+  indFiltration: UN("photo-1509609256540-0ebae191d92b", "Curved woven metal mesh screen seen from inside", "Metal mesh screen"),
+  indFood: UN("photo-1565647952915-9644fcd446a4", "Combine harvester working a wheat field at golden hour", "Grain harvest"),
+  indFurniture: UN("photo-1775830389135-2b4f91d12b1f", "Yellow perforated metal chair beside a perforated metal box", "Perforated metal chair"),
   hero: local("hero-perforated-sheet", "Close-up of a round-hole perforated metal sheet catching the light", 2000, 1628, "Perforated sheet close-up"),
   plant: local("plant-exterior", "Exterior of a Jai Shree Group manufacturing plant", 1800, 735, "A Jai Shree Group plant"),
   laser: local("fibre-laser-cutting", "Fibre laser cutting a steel sheet with sparks flying", 1600, 960, "Fibre laser cutting"),
@@ -98,14 +120,14 @@ export const productMedia: Record<string, { hero?: PhotoKey; gallery: PhotoKey[]
 };
 
 export const industryMedia: Record<string, PhotoKey> = {
-  automotive: "laser1",
-  acoustics: "ps3",
-  "architecture-construction": "emCeiling",
-  furniture: "ps14w",
-  "fabrication-engineering": "turret2",
-  filtration: "fineBlank",
-  "food-pharma": "tray",
-  appliances: "ps6",
+  automotive: "indAutomotive",
+  acoustics: "indAcoustics",
+  "architecture-construction": "indArchitecture",
+  furniture: "indFurniture",
+  "fabrication-engineering": "indFabrication",
+  filtration: "indFiltration",
+  "food-pharma": "indFood",
+  appliances: "indAppliances",
 };
 
 /** Order of the public gallery page. */
