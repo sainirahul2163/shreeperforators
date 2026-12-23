@@ -66,40 +66,43 @@ export default function Home() {
   return (
     <>
       {/* ───────── HERO ───────── */}
-      <section className="on-dark relative -mt-[var(--hh)] overflow-hidden bg-ink text-white">
+      <section className="on-dark relative -mt-[var(--hh)] flex min-h-[calc(100svh-60px)] flex-col overflow-hidden bg-ink text-white md:min-h-[100svh] lg:block">
         <div className="absolute inset-0">
           <HeroVideo poster={photos.hero.src} posterAlt={photos.hero.alt} src={FACTORY_VIDEO} start={12} end={28} />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/75 to-ink/45 lg:via-ink/70 lg:to-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/50 lg:via-transparent lg:to-ink/40" />
 
-        <div className="wrap relative grid min-h-[100svh] items-center gap-12 pb-40 pt-[calc(var(--hh)+40px)] lg:grid-cols-[1.2fr_minmax(360px,430px)] lg:pb-44">
-          <div>
-            <p className="rise text-[13px] font-semibold uppercase tracking-[.18em] text-signal">{company.tagline.replace(/·/g, "•")}</p>
-            <h1 className="mt-5">
-              <span className="display-xl rise d1 block">Metal Sheet Perforators</span>
-              <span className="rise d2 mt-3 block text-[1.35rem] font-medium leading-snug text-white/85 md:text-[1.75rem]">&amp; perforated sheet manufacturer in Pune</span>
+        <div className="wrap relative grid flex-1 content-center gap-12 pb-8 pt-[calc(var(--hh)+24px)] sm:pb-12 lg:min-h-[100svh] lg:grid-cols-[1.2fr_minmax(360px,430px)] lg:items-center lg:pb-44 lg:pt-[calc(var(--hh)+40px)]">
+          <div className="min-w-0">
+            <p className="rise text-[11px] font-semibold uppercase tracking-[.16em] text-signal sm:text-[13px] sm:tracking-[.18em]">{company.tagline.replace(/·/g, "•")}</p>
+            <h1 className="mt-4 sm:mt-5">
+              <span className="rise d1 block text-[2.35rem] font-bold leading-[1.04] tracking-[-0.03em] min-[400px]:text-[2.6rem] sm:text-[3.2rem] lg:text-[clamp(3.4rem,5.6vw,5rem)] lg:leading-[1.02]">Metal Sheet Perforators</span>
+              <span className="rise d2 mt-2.5 block text-[1.1rem] font-medium leading-snug text-white/85 sm:mt-3 sm:text-[1.35rem] md:text-[1.75rem]">&amp; perforated sheet manufacturer in Pune</span>
             </h1>
-            <p className="rise d3 mt-6 max-w-xl text-[17px] leading-relaxed text-white/70">
+            <p className="rise d3 mt-4 max-w-xl text-[15px] leading-relaxed text-white/70 sm:hidden">
+              Perforated sheets up to {limits.maxPerforationThicknessMm} mm, laser cutting up to {limits.maxLaserThicknessMm} mm, expanded metal and wire mesh, made in our Talawade plant.
+            </p>
+            <p className="rise d3 mt-6 hidden max-w-xl text-[17px] leading-relaxed text-white/70 sm:block">
               Perforated sheets in MS, SS, aluminium and GI up to {limits.maxPerforationThicknessMm} mm, fibre laser cutting up to {limits.maxLaserThicknessMm} mm, expanded metal and wire mesh. Punched, cut, levelled and finished in one plant at Talawade, part of the {company.group}, perforating since 1980.
             </p>
-            <div className="rise d4 mt-8 flex flex-wrap gap-3">
-              <a href={`tel:${primaryPhone.tel}`} className="btn btn-glass" data-lead="hero-call">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-                {primaryPhone.display}
+            <div className="rise d4 mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
+              <a href={`tel:${primaryPhone.tel}`} className="btn btn-glass px-3 sm:px-6" data-lead="hero-call">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+                <span className="sm:hidden">Call now</span><span className="hidden sm:inline">{primaryPhone.display}</span>
               </a>
-              <a href={waLink()} target="_blank" rel="noopener" className="btn btn-glass" data-lead="hero-whatsapp"><WaIcon className="h-5 w-5 text-[#4ade80]" /> WhatsApp a drawing</a>
+              <a href={waLink()} target="_blank" rel="noopener" className="btn btn-glass px-3 sm:px-6" data-lead="hero-whatsapp"><WaIcon className="h-5 w-5 shrink-0 text-[#4ade80]" /> <span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">WhatsApp a drawing</span></a>
             </div>
-            <ul className="rise d5 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[14px] text-white/75">
+            <ul className="rise d5 mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-white/75 sm:mt-10 sm:gap-x-7 sm:gap-y-3 sm:text-[14px]">
               {[company.certification + " certified", "Manufacturer, not a trader", "Supplying across India"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><svg viewBox="0 0 20 20" className="h-4 w-4 text-signal" fill="currentColor" aria-hidden><path d="M8 13.6 4.4 10l-1.4 1.4L8 16.4l9-9-1.4-1.4z" /></svg>{t}</li>
+                <li key={t} className="flex items-center gap-1.5 sm:gap-2"><svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-signal" fill="currentColor" aria-hidden><path d="M8 13.6 4.4 10l-1.4 1.4L8 16.4l9-9-1.4-1.4z" /></svg>{t}</li>
               ))}
             </ul>
           </div>
-          <div className="rise d3" id="quick-quote"><QuickQuote /></div>
+          <div className="rise d3 hidden lg:block" id="quick-quote"><QuickQuote /></div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-ink/50 backdrop-blur-md">
+        <div className="relative border-t border-white/10 bg-ink/50 backdrop-blur-md lg:absolute lg:inset-x-0 lg:bottom-0">
           <dl className="wrap grid grid-cols-2 md:grid-cols-4">
             {[
               [`${limits.maxPerforationThicknessMm} mm`, "CNC punching, max thickness"],
@@ -107,13 +110,18 @@ export default function Home() {
               [`${limits.maxSheetMm.w} × ${limits.maxSheetMm.l}`, "Largest sheet, mm"],
               ["Since 1980", "Making perforated sheets"],
             ].map(([v, l], i) => (
-              <div key={l} className={`py-5 ${i ? "md:border-l md:border-white/10 md:pl-6" : ""} ${i % 2 ? "border-l border-white/10 pl-5 md:pl-6" : ""}`}>
-                <dd className="text-[1.35rem] font-bold tabular-nums md:text-[1.6rem]">{v}</dd>
-                <dt className="mt-0.5 text-[13px] text-white/55">{l}</dt>
+              <div key={l} className={`min-w-0 py-3 sm:py-5 ${i % 2 ? "border-l border-white/10 pl-4 sm:pl-6" : ""} ${i >= 2 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l md:pl-6" : ""}`}>
+                <dd className="text-[1.1rem] font-bold leading-tight tabular-nums sm:text-[1.35rem] md:text-[1.6rem]">{v}</dd>
+                <dt className="mt-0.5 text-[12px] leading-tight text-white/55 sm:text-[13px]">{l}</dt>
               </div>
             ))}
           </dl>
         </div>
+      </section>
+
+      {/* Quick quote on phones and tablets, right under the hero */}
+      <section className="bg-ink px-0 pb-10 pt-8 lg:hidden" aria-label="Quick quote">
+        <div className="wrap max-w-xl scroll-mt-[calc(var(--hh)+12px)]" id="quick-quote-m"><QuickQuote /></div>
       </section>
 
       {/* ───────── MARQUEE ───────── */}

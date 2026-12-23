@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { products } from "@/content/products";
 import { waLink } from "@/lib/site";
 import { WaIcon } from "./ActionBar";
@@ -9,6 +9,7 @@ const MATERIALS = ["Mild steel (MS)", "Stainless steel", "Aluminium", "Galvanise
 
 /** Short hero enquiry. Posts to /api/enquiry; if delivery is not configured, hands off to WhatsApp with the same text. */
 export function QuickQuote() {
+  const hid = useId();
   const started = useRef(Date.now());
   const [f, setF] = useState({ product: products[0].name, material: "", thickness: "", qty: "", name: "", phone: "", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
@@ -43,10 +44,10 @@ export function QuickQuote() {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-white p-6 text-ink shadow-2xl shadow-black/30 md:p-7" aria-labelledby="qq-h">
+    <form onSubmit={submit} className="rounded-2xl bg-white p-6 text-ink shadow-2xl shadow-black/30 md:p-7" aria-labelledby={hid}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p id="qq-h" className="text-xl font-bold">Get a quick quote</p>
+          <p id={hid} className="text-xl font-bold">Get a quick quote</p>
           <p className="mt-1 text-[14px] text-ink-3">Reply on call or WhatsApp, usually the same working day.</p>
         </div>
         <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#25d366] shadow-[0_0_0_4px_rgb(37_211_102_/_.18)]" aria-hidden />
