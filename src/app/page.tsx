@@ -86,14 +86,14 @@ export default function Home() {
             <p className="rise d3 mt-6 hidden max-w-xl text-[17px] leading-relaxed text-white/70 sm:block">
               Perforated sheets in MS, SS, aluminium and GI up to {limits.maxPerforationThicknessMm} mm, fibre laser cutting up to {limits.maxLaserThicknessMm} mm, expanded metal and wire mesh. Punched, cut, levelled and finished in one plant at Talawade, part of the {company.group}, perforating since 1980.
             </p>
-            <div className="rise d4 mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
+            <div className="rise d4 mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
               <a href={`tel:${primaryPhone.tel}`} className="btn btn-glass px-3 sm:px-6" data-lead="hero-call">
                 <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
                 <span className="sm:hidden">Call now</span><span className="hidden sm:inline">{primaryPhone.display}</span>
               </a>
               <a href={waLink()} target="_blank" rel="noopener" className="btn btn-glass px-3 sm:px-6" data-lead="hero-whatsapp"><WaIcon className="h-5 w-5 shrink-0 text-[#4ade80]" /> <span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">WhatsApp a drawing</span></a>
             </div>
-            <ul className="rise d5 mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-white/75 sm:mt-10 sm:gap-x-7 sm:gap-y-3 sm:text-[14px]">
+            <ul className="rise d5 mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-white/75 sm:mt-10 sm:gap-x-7 sm:gap-y-3 sm:text-[14px]">
               {[company.certification + " certified", "Manufacturer, not a trader", "Supplying across India"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5 sm:gap-2"><svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-signal" fill="currentColor" aria-hidden><path d="M8 13.6 4.4 10l-1.4 1.4L8 16.4l9-9-1.4-1.4z" /></svg>{t}</li>
               ))}
@@ -105,14 +105,14 @@ export default function Home() {
         <div className="relative border-t border-white/10 bg-ink/50 backdrop-blur-md lg:absolute lg:inset-x-0 lg:bottom-0">
           <dl className="wrap grid grid-cols-2 md:grid-cols-4">
             {[
-              [`${limits.maxPerforationThicknessMm} mm`, "CNC punching, max thickness"],
-              [`${limits.maxLaserThicknessMm} mm`, "Fibre laser, max thickness"],
-              [`${limits.maxSheetMm.w} × ${limits.maxSheetMm.l}`, "Largest sheet, mm"],
-              ["Since 1980", "Making perforated sheets"],
-            ].map(([v, l], i) => (
-              <div key={l} className={`min-w-0 py-3 sm:py-5 ${i % 2 ? "border-l border-white/10 pl-4 sm:pl-6" : ""} ${i >= 2 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l md:pl-6" : ""}`}>
+              [`${limits.maxPerforationThicknessMm} mm`, "CNC punching, max thickness", "Max punching"],
+              [`${limits.maxLaserThicknessMm} mm`, "Fibre laser, max thickness", "Max laser cutting"],
+              [`${limits.maxSheetMm.w} × ${limits.maxSheetMm.l}`, "Largest sheet, mm", "Largest sheet, mm"],
+              ["Since 1980", "Making perforated sheets", "Perforating"],
+            ].map(([v, l, m], i) => (
+              <div key={l} className={`min-w-0 py-2.5 sm:py-5 ${i % 2 ? "border-l border-white/10 pl-4 sm:pl-6" : ""} ${i >= 2 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l md:pl-6" : ""}`}>
                 <dd className="text-[1.1rem] font-bold leading-tight tabular-nums sm:text-[1.35rem] md:text-[1.6rem]">{v}</dd>
-                <dt className="mt-0.5 text-[12px] leading-tight text-white/55 sm:text-[13px]">{l}</dt>
+                <dt className="mt-0.5 text-[12px] leading-tight text-white/55 sm:text-[13px]"><span className="sm:hidden">{m}</span><span className="hidden sm:inline">{l}</span></dt>
               </div>
             ))}
           </dl>
