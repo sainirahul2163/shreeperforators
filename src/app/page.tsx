@@ -111,7 +111,7 @@ export default function Home() {
               ["Since 1980", "Making perforated sheets", "Perforating"],
             ].map(([v, l, m], i) => (
               <div key={l} className={`min-w-0 py-2.5 sm:py-5 ${i % 2 ? "border-l border-white/10 pl-4 sm:pl-6" : ""} ${i >= 2 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l md:pl-6" : ""}`}>
-                <dd className="text-[1.1rem] font-bold leading-tight tabular-nums sm:text-[1.35rem] md:text-[1.6rem]">{v}</dd>
+                <dd className="whitespace-nowrap text-[1.1rem] font-bold leading-tight tabular-nums sm:text-[1.35rem] lg:text-[1.6rem]">{v}</dd>
                 <dt className="mt-0.5 text-[12px] leading-tight text-white/55 sm:text-[13px]"><span className="sm:hidden">{m}</span><span className="hidden sm:inline">{l}</span></dt>
               </div>
             ))}
