@@ -293,7 +293,7 @@ export default function Home() {
 
         {/* phones: swipeable cards; tablets and up: bento grid */}
         <div className="mt-12 md:mx-auto md:max-w-[1320px] md:px-10">
-          <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:grid md:grid-flow-dense md:grid-cols-4 md:auto-rows-[230px] md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:auto-rows-[270px] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:grid md:grid-flow-dense md:grid-cols-4 md:auto-rows-[230px] md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:auto-rows-[270px] [&::-webkit-scrollbar]:hidden">
             {industryLayout.map(({ slug, span }, i) => {
               const ind = industries.find((x) => x.slug === slug);
               if (!ind) return null;
